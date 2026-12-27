@@ -325,6 +325,25 @@ body{padding:0!important}
 @media(max-width:600px){#paket .package-carousel-wrap{padding:0 30px}#paket .package-carousel{gap:12px}#paket .package-carousel>.package-card{flex-basis:100%;width:100%}#paket .package-top{min-height:128px}#paket .package-photo{height:104px}#paket .package-photo img{height:86px}#paket .package-body{padding:12px}#paket .package-specs{max-height:150px}}
 
 
+
+/* Hazır paket açıklamaları: metni kırpmadan okunur göster */
+#paket .package-note{
+  display:block !important;
+  -webkit-line-clamp:unset !important;
+  -webkit-box-orient:initial !important;
+  overflow:visible !important;
+  min-height:0 !important;
+  height:auto !important;
+  max-height:none !important;
+  padding:11px 12px !important;
+  margin:2px 0 4px !important;
+  color:#344b5a !important;
+  font-size:.78rem !important;
+  line-height:1.55 !important;
+  font-weight:500;
+  white-space:normal !important;
+  overflow-wrap:anywhere;
+}
 </style>
 </head>
 
