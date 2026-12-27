@@ -1,11 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#063b3a">
-<meta name="description" content="Milgöz Güvenlik Sistemleri. Güvenlik kamerası, alarm, kayıt cihazı, montaj ve teknik servis.">
+<meta name="description" content="Milgöz Güvenlik Sistemleri. Profesyonel kamera sistemleri, keşif, montaj ve teknik servis.">
+<meta name="theme-color" content="#071c2c">
 <title>Milgöz Güvenlik Sistemleri</title>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
@@ -41,8 +41,6 @@ display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-bet
 body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--deep);z-index:11}
 .logo{display:flex;gap:10px;align-items:center;font-size:1.5rem;font-weight:800}
 .logo svg{width:38px;height:38px}
-.side nav{display:none;width:100%}
-.side.open nav{display:block}
 .side a{display:block;color:#cfe5df;text-decoration:none;padding:9px 12px;border-radius:10px}
 .side a:hover{background:var(--lime);color:var(--deep)}
 main{max-width:1100px;margin:auto;padding:20px}
@@ -50,13 +48,8 @@ main{max-width:1100px;margin:auto;padding:20px}
 body{padding-left:232px}
 .side{position:fixed;inset:0 auto 0 0;width:232px;display:block;padding:calc(24px + env(safe-area-inset-top,0px)) 14px;overflow:auto}
 .side nav{display:block;margin-top:26px}
-#mb{display:none}
-body.mini{padding-left:76px}
-.mini .side{width:76px}
-.mini .side nav,.mini .logo span{display:none}
-.mini #cb{margin-top:20px}
 }
-@media(max-width:899px){#cb{display:none}}
+
 h1{font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.08;margin:0 0 10px}
 h2{font-size:1.7rem;margin:0 0 18px}
 h3{margin:0 0 6px}
@@ -138,39 +131,167 @@ footer{text-align:center;padding:20px 20px 100px;color:var(--mut)}
 @media(min-width:600px){.filter{grid-template-columns:repeat(3,1fr)}}
 .empty{text-align:center;padding:25px;color:var(--mut)}
 [hidden]{display:none!important}
+
+/* --- Milgöz UI refresh --- */
+:root{--bg:#f3f6fa;--card:#fff;--fg:#10263b;--mut:#607286;--line:#dce5ef;--deep:#071c2c;--lime:#d7ff57;--green:#7fae17;--shadow:0 18px 48px rgba(12,35,58,.08)}
+body{background:var(--bg);color:var(--fg)}
+.side{background:#071c2c;box-shadow:8px 0 32px #071c2c12}
+.logo{letter-spacing:-.04em}
+.side nav{padding-bottom:16px}
+.side a{border:1px solid transparent;transition:.2s}
+.side a:hover,.side a:focus-visible{background:#173c52;color:#d7ff57;border-color:#31556a}
+.hero{background:radial-gradient(circle at 85% 12%,#1d5870 0,transparent 34%),linear-gradient(135deg,#071c2c,#0c3448 72%,#12485a);position:relative;overflow:hidden;border:1px solid #ffffff12;box-shadow:0 24px 60px #071c2c20}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #d7ff5730;border-radius:50%;right:-100px;bottom:-140px;box-shadow:0 0 0 28px #d7ff5708,0 0 0 58px #d7ff5706;pointer-events:none}
+.hero h1{max-width:760px;letter-spacing:-.045em}
+.hero>p{max-width:650px}
+.wiz{position:relative;z-index:1;border:1px solid #ffffff18;background:linear-gradient(145deg,#ffffff,#f3f8fb);box-shadow:0 16px 40px #0002}
+.prog{height:5px;background:#e3ebf1}.prog i{background:linear-gradient(90deg,#86b51d,#d7ff57)}
+.wiz-step{display:flex;align-items:center;gap:9px;color:#6a7e90;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.wiz-step:before{content:"";width:25px;height:2px;background:#8eb91d}
+.wiz h3{font-size:clamp(1.25rem,2.6vw,1.8rem);letter-spacing:-.03em;margin-bottom:16px}
+.wiz .ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.wiz .ch button{min-height:72px;text-align:left;background:#f7fafc;border:1px solid #dce7ee;color:#15344b}
+.wiz .ch button:hover{background:#eff8d8;border-color:#9ecb3b;transform:translateY(-2px)}
+.wiz .wiz-result{display:grid;grid-template-columns:1fr;gap:12px}
+.wiz .wiz-result-card{background:#f1f7fa;border:1px solid #dce8ed;border-radius:15px;padding:16px}
+.wiz .wiz-result-card strong{display:block;font-size:1.05rem;color:#12344b}
+.wiz .wiz-result-card p{margin:6px 0 0}
+section{padding:32px 0}
+h2{letter-spacing:-.035em}
+#paket .grid{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.package-card{padding:0;overflow:hidden;border:1px solid #dbe5ed;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.package-top{padding:20px 20px 12px;background:linear-gradient(145deg,#f7fafc,#eaf1f6)}
+.package-top .tag{background:#e8f6c5;color:#345400}
+.package-photo{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 20px 18px;align-items:center}
+.package-photo img{width:100%;height:118px;object-fit:contain;background:#fff;border:1px solid #e3eaf0;border-radius:12px;padding:8px}
+.package-body{padding:0 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.package-specs{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:7px}
+.package-spec{display:grid;grid-template-columns:95px 1fr;gap:8px;font-size:.86rem}
+.package-spec b{color:#18384e}
+.package-card .add{margin-top:auto;width:100%}
+.package-note{font-size:.78rem;color:var(--mut);background:#f4f7fa;border-radius:10px;padding:10px}
+.fold-section>details{border:1px solid #dce5ed;border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.fold-section>details>summary{padding:20px 22px;background:#fff;align-items:center}
+.fold-section>details>summary:after{content:"＋";display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#eff5f8;color:#18384e;font-size:1.1rem;flex:none}
+.fold-section>details[open]>summary:after{content:"−";background:#eaf5ce}
+.fold-section>details[open]>summary{border-bottom:1px solid var(--line)}
+.fold-content{padding:20px}
+#products .product{overflow:hidden;padding:0;box-shadow:0 10px 28px #0b29400c}
+.product-photo{height:170px;background:linear-gradient(145deg,#f4f7fa,#e8eef3);display:grid;place-items:center;padding:16px}
+.product-photo img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.product-info{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.product .spec{min-height:0}
+.product .bottom{margin-top:auto}
+.product .model-chip{font-size:.72rem;font-weight:800;color:#3c5d73;background:#eef4f7;border-radius:7px;padding:4px 7px;display:inline-block;overflow-wrap:anywhere}
+#categoryGrid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+#categoryGrid .choice{min-height:150px;border-radius:18px;padding:18px;background:#fff;box-shadow:0 8px 24px #10263b08;transition:.2s}
+#categoryGrid .choice.active{background:#102f43;color:#fff;border-color:#102f43;box-shadow:0 14px 30px #102f4325}
+#categoryGrid .choice.active span{color:#c8d9e4}
+#categoryGrid .choice.active .choice-icon{filter:none}
+.builder-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:16px;margin-top:18px;align-items:start}
+.builder-panel,.summary-panel{background:#fff;border:1px solid #dce5ed;border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.builder-panel{min-height:340px}
+.builder-heading{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.builder-heading .step-icon{width:42px;height:42px;border-radius:13px;background:#edf5d8;color:#42630b;display:grid;place-items:center;font-size:1.25rem}
+.builder-heading p{margin:0;font-size:.85rem}
+#builder{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#builder label{margin:0;font-size:.88rem;color:#304b60}
+#builder select,#builder input{margin-top:6px;background:#f7f9fb;border-color:#dce5ed}
+#builder h3,#builder>p,#builder .notice,#builder .warning,#builder #diskOptions{grid-column:1/-1}
+.summary-panel{position:sticky;top:20px;background:linear-gradient(150deg,#102f43,#071c2c);color:#fff;border:0}
+.summary-panel p{color:#bfd0db}
+.summary-panel h3{color:#fff}
+.summary-panel #summary{color:#fff;line-height:1.6}
+.summary-panel .notice{background:#254357;color:#e8f5cf}
+.summary-panel .btn{width:100%}
+.disk-options-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.disk-option{background:#f7fafc}
+.disk-option .days{font-size:1.1rem}
+@media(max-width:720px){.builder-layout{grid-template-columns:1fr}.summary-panel{position:static}#builder{grid-template-columns:1fr}.fold-content{padding:14px}.package-spec{grid-template-columns:85px 1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* NAVIGATION REBUILD — independent responsive header/drawer */
+html{scroll-padding-top:96px}
+body{padding:0!important}
+.site-header{position:sticky;top:0;z-index:1000;min-height:82px;padding:12px clamp(16px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:24px;background:rgba(7,28,44,.97);backdrop-filter:blur(18px);border-bottom:1px solid #ffffff1a;box-shadow:0 12px 35px #071c2c20}
+.brand-lockup{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;flex:none}
+.brand-mark{width:46px;height:46px;display:block}.brand-mark svg{width:100%;height:100%}
+.brand-copy{display:flex;flex-direction:column;line-height:1}.brand-copy strong{font-size:1.65rem;letter-spacing:-.07em;font-weight:800}.brand-copy small{font-size:.58rem;letter-spacing:.15em;color:#a9bfca;margin-top:5px;font-weight:700}
+.main-nav{display:flex;align-items:center;justify-content:flex-end;gap:4px;flex-wrap:wrap}
+.main-nav a{color:#d4e1e8;text-decoration:none;font-size:.86rem;font-weight:700;padding:10px 11px;border-radius:11px;white-space:nowrap;transition:.2s}
+.main-nav a:hover,.main-nav a:focus-visible{background:#173b50;color:#d7ff57}
+.main-nav .nav-cta{background:#d7ff57;color:#102b3d;padding:11px 17px;margin-left:8px}.main-nav .nav-cta:hover{background:#e5ff9a;color:#102b3d}
+@media(max-width:1050px){.site-header{gap:12px}.main-nav{gap:0}.main-nav a{font-size:.78rem;padding:9px 8px}}
+@media(max-width:820px){.site-header{min-height:72px;padding:10px 14px;align-items:flex-start;flex-direction:column;gap:8px}.main-nav{display:flex;width:100%;justify-content:flex-start;flex-wrap:wrap;gap:5px}.main-nav a{padding:8px 10px;font-size:.76rem;background:#ffffff08;border:1px solid #ffffff13}.main-nav .nav-cta{margin:0}.brand-mark{width:38px;height:38px}.brand-copy strong{font-size:1.4rem}}
+@media(max-width:420px){.brand-copy strong{font-size:1.35rem}.brand-copy small{font-size:.5rem}.main-nav a{font-size:.72rem;padding:7px 8px}}
+.catalog-placeholder{font-size:3.4rem;color:#8ca1b1;display:grid;place-items:center;width:100%;height:100%}
+/* Ready package horizontal carousel */
+.wifi-package-photo{grid-template-columns:1fr!important}.wifi-package-photo img{max-width:240px;margin:auto}
+.package-carousel-wrap{position:relative;padding:0 48px}
+.package-carousel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:5px 2px 16px;scrollbar-width:thin;scrollbar-color:#a8bdc9 transparent}
+.package-carousel>.package-card{flex:0 0 min(330px,84vw);scroll-snap-align:start;min-width:0;padding:16px}
+.package-arrow{position:absolute;z-index:3;top:158px;width:40px;height:40px;padding:0;border-radius:50%;font-size:1.5rem;line-height:1;background:#102f43;color:#fff;border:2px solid #fff;box-shadow:0 5px 18px #071c2c35}
+.package-arrow:hover{background:#d7ff57;color:#102f43}.package-arrow-prev{left:0}.package-arrow-next{right:0}
+.package-photo{height:142px;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;margin:10px 0 12px;overflow:hidden}
+.package-photo img{width:100%;height:136px;object-fit:contain;background:#f4f7fa;border-radius:10px;padding:5px}
+.package-top h3{font-size:1.08rem;line-height:1.25;margin:8px 0 5px}.package-top p{font-size:.82rem;min-height:40px;margin:0}
+.package-spec{padding:4px 0;grid-template-columns:78px 1fr;font-size:.75rem;line-height:1.32}.package-spec span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.package-specs{gap:4px;padding-top:7px}.package-note{font-size:.73rem;line-height:1.35;margin:6px 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.package-card .add{font-size:.82rem;padding:9px 11px;width:100%}
+@media(max-width:600px){.package-carousel-wrap{padding:0 34px}.package-carousel>.package-card{flex-basis:min(300px,82vw)}.package-arrow{width:34px;height:34px;top:148px}.package-photo{height:122px}.package-photo img{height:116px}}
+.package-photo img{object-fit:contain}
+/* Smart assistant richer experience */
+#asistan{padding:clamp(24px,4vw,46px);border-radius:28px}
+#asistan .wiz{background:#f8fbfd;border:1px solid #dce7ee;color:#10263b}
+#asistan .wiz-intro{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-bottom:18px}
+#asistan .wiz-intro-card{border:1px solid #d8e5ed;background:linear-gradient(145deg,#ffffff,#edf4f8);border-radius:16px;padding:16px;color:#17344a;box-shadow:0 8px 22px #0b2d4310}
+#asistan .wiz-intro-card b{display:block;color:#557b0b;font-size:.78rem;letter-spacing:.1em;margin-bottom:7px}#asistan .wiz-intro-card span{display:block;color:#425b70;line-height:1.55;font-size:.9rem}
+#asistan .wiz .ch button{min-height:84px;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:14px 16px}
+#asistan .wiz .ch button .option-title{font-weight:800;font-size:.98rem}
+#asistan .wiz .ch button .option-desc{font-size:.76rem;opacity:.75;font-weight:500}
+#asistan .wiz-result{grid-template-columns:repeat(2,minmax(0,1fr))}
+#asistan .wiz-result-card{background:#fff}
+#asistan .wiz-result-card.wide{grid-column:1/-1}
+#asistan .wiz-result-card ul{margin:8px 0 0;padding-left:19px;color:#506579}
+#asistan .wiz-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+#asistan .wiz-step{color:#607286}
+@media(max-width:650px){#asistan .wiz-intro{grid-template-columns:1fr}#asistan .wiz-result{grid-template-columns:1fr}#asistan .wiz-result-card.wide{grid-column:auto}}
+/* Builder SD / recording selector */
+#builder .field-hint{font-size:.75rem;color:#708396;font-weight:500;margin-top:5px}
+#builder .inline-check{display:flex;align-items:center;gap:8px;font-weight:600}
+#builder .inline-check input{width:auto;margin:0}
+/* Professional services section */
+.services-intro{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:22px}
+.services-intro p{max-width:520px;margin:0}
+.services-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.service-card{position:relative;overflow:hidden;min-height:218px;padding:23px;background:linear-gradient(150deg,#fff,#f2f6f9);border:1px solid #dce5ed;border-radius:20px;box-shadow:var(--shadow)}
+.service-card:after{content:"";position:absolute;width:110px;height:110px;border:1px solid #d7e5ec;border-radius:50%;right:-42px;bottom:-48px;box-shadow:0 0 0 15px #eaf1f522,0 0 0 30px #eaf1f522}
+.service-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#102f43;color:#d7ff57;font-size:1.35rem;margin-bottom:18px}
+.service-card h3{font-size:1.05rem;color:#102f43;margin-bottom:8px}.service-card p{font-size:.9rem;max-width:340px;margin:0}.service-kicker{font-size:.68rem;font-weight:800;letter-spacing:.13em;color:#8294a3;margin-bottom:6px}
+.services-bottom{margin-top:18px;padding:22px 24px;border-radius:18px;background:#102f43;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:18px}.services-bottom p{color:#c1d0da;margin:4px 0 0}.services-bottom a{display:inline-flex;white-space:nowrap;background:#d7ff57;color:#102f43;text-decoration:none;padding:12px 17px;border-radius:12px;font-weight:800}
+@media(max-width:850px){.services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.services-intro{display:block}}
+@media(max-width:560px){.services-grid{grid-template-columns:1fr}.service-card{min-height:0}.services-bottom{align-items:flex-start;flex-direction:column}}
+
 </style>
 </head>
 
 <body>
-<aside class="side">
-<span class="logo">
-<svg viewBox="0 0 64 64" aria-hidden="true">
-<rect width="64" height="64" rx="18" fill="#c6f24e"/>
-<path d="M8 32Q32 6 56 32Q32 58 8 32Z" fill="#fff"/>
-<circle cx="32" cy="32" r="11" fill="#063b3a"/>
-<circle cx="36" cy="28" r="3.5" fill="#fff"/>
-</svg>
-<span>milgöz</span>
-</span>
-<button id="mb" type="button">Menü</button>
-<button id="cb" type="button" aria-label="Menüyü daralt">⇔</button>
-<nav>
-<a href="#asistan">Akıllı asistan</a>
-<a href="#set">Kendi setini hazırla</a>
-<a href="#paket">Hazır paketler</a>
-<a href="#urun">Ürün kataloğu</a>
-<a href="#hizmet">Hizmetler</a>
-<a href="#hesap">Kayıt hesaplama</a>
-<a href="#rehber">Rehber</a>
-<a href="#sss">Sorular</a>
-</nav>
-</aside>
+<header class="site-header">
+  <a class="brand-lockup" href="#asistan" aria-label="Milgöz ana sayfa">
+    <span class="brand-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#d7ff57"/><path d="M8 32Q32 6 56 32Q32 58 8 32Z" fill="#fff"/><circle cx="32" cy="32" r="11" fill="#071c2c"/><circle cx="36" cy="28" r="3.5" fill="#fff"/></svg></span>
+    <span class="brand-copy"><strong>milgöz</strong><small>GÜVENLİK SİSTEMLERİ</small></span>
+  </a>
+  <nav id="mainNav" class="main-nav" aria-label="Ana menü">
+    <a href="#asistan">Akıllı asistan</a><a href="#set">Set oluştur</a><a href="#paket">Hazır paketler</a><a href="#urun">Ürünler</a><a href="#hizmet">Hizmetler</a><a href="#hesap">Kayıt hesabı</a><a href="#rehber">Rehber</a>
+    <a class="nav-cta" href="#teklif" id="navQuote">Teklif al <span>↗</span></a>
+  </nav>
+</header>
 
 <main>
 
 <section id="asistan" class="hero">
-<h1>Doğru kamera sistemini birlikte seçelim.</h1>
-<p>Milgöz akıllı asistanı ihtiyacınıza uygun güvenlik sistemini oluştursun.</p>
+<div class="wiz-step">MILGÖZ SMART CONFIGURATOR · 01 / 04</div>
+<h1>Güvenlik sisteminizi veriye dayalı tasarlayalım.</h1>
+<p>Mekânınızı, kamera noktalarınızı ve kayıt beklentinizi seçin. Sistem; uygun altyapıyı, kanal kapasitesini ve depolama ihtiyacını birlikte önersin.</p>
 <div class="wiz">
 <div class="prog"><i id="pr"></i></div>
 <div id="wz" aria-live="polite"></div>
@@ -179,207 +300,173 @@ footer{text-align:center;padding:20px 20px 100px;color:var(--mut)}
 
 <section id="set">
 <h2>Kendi setini hazırla</h2>
-<p>İhtiyacını seç, ürünlerini oluştur ve teklif listene ekle.</p>
-
+<p>Önce ihtiyacınız olan sistemi seçin. Ardından yalnızca ilgili teknik seçenekleri belirleyin.</p>
 <div class="category-grid" id="categoryGrid">
 <button class="choice active" data-type="install">
-<div class="choice-icon">📹</div>
-<strong>Kurulumlu sistem</strong>
-<span>Kamera, kayıt cihazı, disk ve montaj</span>
+<div class="choice-icon">◉</div><strong>Kurulumlu sistem</strong><span>Kamera + kayıt + disk + montaj</span>
 </button>
 <button class="choice" data-type="camera">
-<div class="choice-icon">🎥</div>
-<strong>Sadece kamera</strong>
-<span>Tek kamera veya çoklu kamera alımı</span>
+<div class="choice-icon">⌁</div><strong>Kamera seçimi</strong><span>Tekli veya çoklu kamera</span>
 </button>
 <button class="choice" data-type="network">
-<div class="choice-icon">💾</div>
-<strong>Kayıt ve ağ ürünleri</strong>
-<span>NVR, DVR, disk, switch ve aksesuar</span>
+<div class="choice-icon">▤</div><strong>Kayıt ve ağ</strong><span>NVR, DVR, disk ve PoE</span>
 </button>
 <button class="choice" data-type="other">
-<div class="choice-icon">🛡️</div>
-<strong>Diğer güvenlik ürünleri</strong>
-<span>Alarm, diafon ve geçiş kontrol</span>
+<div class="choice-icon">⬡</div><strong>Diğer güvenlik</strong><span>Alarm, diafon ve geçiş</span>
 </button>
 </div>
-
-<div class="sec" style="margin-top:18px">
-<div class="card">
+<div class="builder-layout">
+<div class="builder-panel">
+<div class="builder-heading"><div class="step-icon">⚙</div><div><h3>Konfigürasyon</h3><p>Seçimlerinizi değiştirerek teklifinizi şekillendirin.</p></div></div>
 <div id="builder"></div>
 </div>
-<div class="res">
-<h3>Sipariş özetiniz</h3>
+<aside class="summary-panel">
+<div class="builder-heading"><div class="step-icon">✓</div><div><h3>Sistem özeti</h3><p>Canlı konfigürasyon çıktısı</p></div></div>
 <p id="summary"></p>
 <div id="diskResult"></div>
-<div class="notice" id="builderNotice">Seçimlerinizi tamamlayıp listenize ekleyebilirsiniz.</div>
+<div class="notice" id="builderNotice">Seçimlerinizi tamamlayıp teklif listenize ekleyebilirsiniz.</div>
 <button type="button" class="btn" id="addSet">Teklif listeme ekle</button>
-</div>
+</aside>
 </div>
 </section>
 
 <section id="paket">
 <h2>Hazır paketler</h2>
-<div class="grid">
-<div class="card">
-<span class="tag">Başlangıç</span>
-<h3>2 kameralı paket</h3>
-<p>Küçük işletme ve daire girişi için.</p>
-<p class="muted">2 kamera, kayıt cihazı, disk, kablo ve montaj.</p>
-<button class="add" data-name="2 kameralı kurulum paketi" data-price="">Teklif al</button>
+<div class="package-carousel-wrap"><button class="package-arrow package-arrow-prev" type="button" id="pkgPrev" aria-label="Önceki paket">‹</button><div class="package-carousel" id="packageCarousel">
+<article class="card package-card">
+<div class="package-top"><span class="tag">Başlangıç · 2 kamera</span><h3>2 Kameralı IP Güvenlik Paketi</h3><p>Küçük ofis, daire girişi ve butik işletmeler.</p></div>
+<div class="package-photo">
+<img src="https://down-id.img.susercontent.com/file/id-11134207-7rasf-m59em85wqa8046" alt="Hikvision DS-2CD1043G2-LIU kamera" loading="lazy">
+<img src="https://down-id.img.susercontent.com/file/81138d5d32ef6f8e6c376835a7231033" alt="Hikvision 4 kanal PoE NVR" loading="lazy">
 </div>
-<div class="card">
-<span class="tag">En çok tercih edilen</span>
-<h3>4 kameralı paket</h3>
-<p>Ev, ofis ve mağaza için.</p>
-<p class="muted">4 kamera, kayıt cihazı, disk, kablo ve montaj.</p>
-<button class="add" data-name="4 kameralı kurulum paketi" data-price="">Teklif al</button>
+<div class="package-body">
+<div class="package-specs">
+<div class="package-spec"><b>Kameralar</b><span>2 × Hikvision DS-2CD1043G2-LIU, 4 MP Bullet IP</span></div>
+<div class="package-spec"><b>Görüntü</b><span>2560 × 1440, 1/3” CMOS, 2.8 mm sabit lens seçeneği</span></div>
+<div class="package-spec"><b>Gece görüşü</b><span>Smart Hybrid Light, IR + beyaz ışık, 30 m’ye kadar</span></div>
+<div class="package-spec"><b>Akıllı özellik</b><span>İnsan/araç algılama, dahili mikrofon, H.265+</span></div>
+<div class="package-spec"><b>Kayıt cihazı</b><span>Hikvision DS-7604NI-K1/4P, 4 kanal NVR, 4 PoE port, 40 Mbps giriş</span></div>
+<div class="package-spec"><b>Disk</b><span>1 × WD Purple 2 TB, WD22PURZ sınıfı gözetim diski</span></div>
+<div class="package-spec"><b>Bağlantı</b><span>PoE üzerinden kamera beslemesi, CAT6 kablolama ve bağlantı uçları</span></div>
+<div class="package-spec"><b>Koruma</b><span>Kamera IP67; dış ortam montajında uygun buat ve sızdırmazlık</span></div>
 </div>
-<div class="card">
-<span class="tag">Geniş alan</span>
-<h3>8 kameralı paket</h3>
-<p>Depo, atölye ve apartman için.</p>
-<p class="muted">8 kamera, kayıt cihazı, disk, kablo ve montaj.</p>
-<button class="add" data-name="8 kameralı kurulum paketi" data-price="">Teklif al</button>
+<p class="package-note">2 kamera için 4 kanallı NVR, ileride 2 kamera daha ekleme payı bırakır. Diskin gerçek kayıt günü bitrate ve hareket yoğunluğuna bağlıdır.</p>
+<button class="add btn" data-name="2 kameralı Hikvision 4MP IP kurulum paketi">Bu paketi teklif listeme ekle</button>
+</div></article>
+
+<article class="card package-card">
+<div class="package-top"><span class="tag">En çok tercih edilen · 4 kamera</span><h3>4 Kameralı IP Güvenlik Paketi</h3><p>Ev, mağaza, ofis ve küçük işletmeler.</p></div>
+<div class="package-photo">
+<img src="https://down-id.img.susercontent.com/file/id-11134207-7rasf-m59em85wqa8046" alt="Hikvision 4 MP IP kamera" loading="lazy">
+<img src="https://ueeshop.ly200-cdn.com/u_file/UPAS/UPAS234/2205/24/products/e336cc87b1.jpg?x-oss-process=image%2Fquality%2Cq_80%2Fresize%2Cm_lfit%2Ch_640%2Cw_640" alt="Hikvision 8 kanal PoE NVR" loading="lazy">
 </div>
+<div class="package-body">
+<div class="package-specs">
+<div class="package-spec"><b>Kameralar</b><span>4 × Hikvision DS-2CD1043G2-LIU, 4 MP Bullet IP</span></div>
+<div class="package-spec"><b>Görüntü</b><span>2560 × 1440, 1/3” Progressive Scan CMOS, 2.8 mm / 4 mm lens seçeneği</span></div>
+<div class="package-spec"><b>Gece görüşü</b><span>Smart Hybrid Light, IR + beyaz ışık, 30 m’ye kadar</span></div>
+<div class="package-spec"><b>Akıllı özellik</b><span>İnsan/araç algılama, dahili mikrofon, H.265+</span></div>
+<div class="package-spec"><b>Kayıt cihazı</b><span>Hikvision DS-7608NI-K2/8P, 8 kanal NVR, 8 PoE port, 80 Mbps giriş, 4 kanal 4 MP decode kapasitesi</span></div>
+<div class="package-spec"><b>Disk</b><span>1 × WD Purple 4 TB, WD43PURZ, SATA 6 Gb/s, CMR</span></div>
+<div class="package-spec"><b>Çıkışlar</b><span>HDMI 4K, VGA; 2 SATA yuvası, disk başına 16 TB’a kadar (NVR modeline göre)</span></div>
+<div class="package-spec"><b>Bağlantı</b><span>PoE besleme, CAT6 kablolama, montaj buatları ve RJ45 uçlar</span></div>
 </div>
+<p class="package-note">8 kanallı NVR, 4 boş kanal ile genişlemeye imkân verir. Kamera 4 MP olsa da kayıt/izleme performansı NVR decode kapasitesine göre değerlendirilmelidir.</p>
+<button class="add btn" data-name="4 kameralı Hikvision 4MP IP kurulum paketi">Bu paketi teklif listeme ekle</button>
+</div></article>
+
+<article class="card package-card">
+<div class="package-top"><span class="tag">Geniş alan · 8 kamera</span><h3>8 Kameralı IP Güvenlik Paketi</h3><p>Depo, atölye, apartman ve geniş işletmeler.</p></div>
+<div class="package-photo">
+<img src="https://down-id.img.susercontent.com/file/id-11134207-7rasf-m59em85wqa8046" alt="Hikvision 4 MP Smart Hybrid Light kamera" loading="lazy">
+<img src="https://www.securipro.co.uk/cdn/shop/files/722f4f93_700x700.webp?v=1725822811" alt="Hikvision DS-7608NI-K2/8P NVR" loading="lazy">
+</div>
+<div class="package-body">
+<div class="package-specs">
+<div class="package-spec"><b>Kameralar</b><span>8 × Hikvision DS-2CD1043G2-LIU, 4 MP Bullet IP</span></div>
+<div class="package-spec"><b>Görüntü</b><span>2560 × 1440, 1/3” CMOS, 2.8 mm / 4 mm sabit lens</span></div>
+<div class="package-spec"><b>Gece görüşü</b><span>Smart Hybrid Light, IR + beyaz ışık, 30 m’ye kadar</span></div>
+<div class="package-spec"><b>Akıllı özellik</b><span>İnsan/araç algılama, dahili mikrofon, H.265+</span></div>
+<div class="package-spec"><b>Kayıt cihazı</b><span>Hikvision DS-7608NI-K2/8P, 8 kanal NVR, 8 PoE port, 80 Mbps giriş, 4 kanal 4 MP decode kapasitesi</span></div>
+<div class="package-spec"><b>Disk</b><span>1 × WD Purple 8 TB, WD85PURZ serisi, 3.5” SATA, CMR</span></div>
+<div class="package-spec"><b>Depolama</b><span>2 SATA yuvası; model teknik sınırları ve disk uyumluluğu kontrol edilerek genişletilebilir</span></div>
+<div class="package-spec"><b>Bağlantı</b><span>PoE besleme, CAT6 omurga/kamera kablosu, buat, RJ45 ve etiketleme</span></div>
+</div>
+<p class="package-note">8 kameranın tamamı NVR’ın 8 kanalını doldurur. İlave kamera ihtimali varsa 16 kanal kayıt cihazına geçilmelidir.</p>
+<button class="add btn" data-name="8 kameralı Hikvision 4MP IP kurulum paketi">Bu paketi teklif listeme ekle</button>
+</div></article>
+
+<article class="card package-card">
+<div class="package-top"><span class="tag">İç mekân · Dome</span><h3>4 Kameralı Dome IP Paketi</h3><p>Ofis, mağaza, koridor ve apartman iç alanları.</p></div>
+<div class="package-photo"><img src="https://down-my.img.susercontent.com/file/my-11134207-7ras9-mbhmxcsn53pl7f" alt="Hikvision DS-2CD1143G2-LIU dome kamera"><img src="https://ueeshop.ly200-cdn.com/u_file/UPAS/UPAS234/2205/24/products/e336cc87b1.jpg?x-oss-process=image%2Fquality%2Cq_80%2Fresize%2Cm_lfit%2Ch_640%2Cw_640" alt="Hikvision 8 kanal NVR"></div>
+<div class="package-body"><div class="package-specs">
+<div class="package-spec"><b>Kameralar</b><span>4 × Hikvision DS-2CD1143G2-LIU, 4 MP sabit dome IP</span></div><div class="package-spec"><b>Görüntü</b><span>2560 × 1440, 1/3” Progressive Scan CMOS, 2.8 / 4 mm lens varyantı</span></div><div class="package-spec"><b>Gece</b><span>Smart Hybrid Light, IR + beyaz ışık, 30 m’ye kadar</span></div><div class="package-spec"><b>Koruma</b><span>IP67, IK08; mikrofon, H.265+, insan/araç algılama</span></div><div class="package-spec"><b>Kayıt</b><span>Hikvision DS-7608NI-K2/8P, 8 kanal PoE NVR</span></div><div class="package-spec"><b>Disk</b><span>WD Purple 4 TB gözetim diski</span></div></div><p class="package-note">Dome kasa, iç mekânda daha kompakt ve darbelere karşı daha dayanıklı montaj isteyen noktalar için uygundur. SD kart desteği kamera varyantına göre opsiyoneldir.</p><button class="add btn" data-name="4 kameralı Hikvision 4MP Dome IP paketi">Bu paketi teklif listeme ekle</button></div></article>
+
+<article class="card package-card">
+<div class="package-top"><span class="tag">Ahır · Wi-Fi</span><h3>Ahır ve Çiftlik Wi-Fi Paketi</h3><p>Kablo hattı çekilmesi zor, enerji bulunan ahır ve müştemilat alanları.</p></div>
+<div class="package-photo wifi-package-photo"><img src="https://i.ebayimg.com/images/g/UwcAAOSwx7BoRPE9/s-l400.jpg" alt="Hikvision DS-2CV2041G2-IDW Wi-Fi kamera"></div>
+<div class="package-body"><div class="package-specs">
+<div class="package-spec"><b>Kameralar</b><span>2 × Hikvision DS-2CV2041G2-IDW, 4 MP Wi-Fi Bullet</span></div><div class="package-spec"><b>Bağlantı</b><span>2.4 GHz Wi-Fi (802.11 b/g/n), çift anten; RJ45 kablolu alternatif</span></div><div class="package-spec"><b>Kayıt</b><span>Kamera başına microSD/microSDXC, 512 GB'a kadar destek (bölge/model varyantı doğrulanmalı)</span></div><div class="package-spec"><b>Ses</b><span>Dahili mikrofon + hoparlör, çift yönlü ses</span></div><div class="package-spec"><b>Koruma</b><span>IP66, IR gece görüşü 30 m'ye kadar, -30 °C ila 60 °C çalışma</span></div><div class="package-spec"><b>Güç</b><span>12 V DC adaptör; priz ve elektrik hattı gerekir</span></div></div><p class="package-note">Ahırda metal yüzeyler, bölmeler ve mesafe Wi-Fi sinyalini düşürebilir; kurulumdan önce sinyal testi yapılmalıdır. Kamera başına microSD kayıt, ağ kesilse de yerel kaydı sürdürür (kamera enerjisi kesilirse kayıt durur). Bu modelde Wi-Fi üzerinden doğrudan Hik-Connect bağlantısı desteklenmeyebilir; uzaktan erişim yöntemi kurulum öncesi teyit edilir.</p><button class="add btn" data-name="2 kameralı Hikvision Ahır Wi-Fi microSD paketi">Bu paketi teklif listeme ekle</button></div></article>
+
+<article class="card package-card">
+<div class="package-top"><span class="tag">Kayıt cihazsız · SD kart</span><h3>Bağımsız SD Kartlı Kamera Paketi</h3><p>NVR almadan, her kameranın kendi hafızasına kayıt yapması gereken alanlar.</p></div>
+<div class="package-photo"><img src="https://down-id.img.susercontent.com/file/id-11134207-7rasf-m59em85wqa8046" alt="Hikvision 4MP microSD destekli bullet kamera"><img src="https://down-my.img.susercontent.com/file/my-11134207-7ras9-mbhmxcsn53pl7f" alt="Hikvision 4MP microSD destekli dome kamera"></div>
+<div class="package-body"><div class="package-specs">
+<div class="package-spec"><b>Kamera</b><span>DS-2CD1043G2-LIU(F) Bullet veya DS-2CD1143G2-LIU Dome, 4 MP</span></div><div class="package-spec"><b>Yerel kayıt</b><span>Her kamera için 1 × 256 GB microSD kart; uyumlu SD yuvalı varyantlarda 512 GB'a kadar destek</span></div><div class="package-spec"><b>Kayıt modu</b><span>Hareket algılama / sürekli kayıt; uygulama ve ürün yazılımı desteğine bağlı</span></div><div class="package-spec"><b>Ağ</b><span>Ethernet + PoE veya 12 V DC; uzaktan izleme için internet gerekir</span></div><div class="package-spec"><b>Genişleme</b><span>Birden fazla kamera kendi kartına kayıt yapabilir; ortak merkezi kayıt için NVR eklenir</span></div></div><p class="package-note">Kart yuvası bulunan kamera varyantı seçilir. 256 GB kartın sağlayacağı kayıt günü bitrate ve kayıt moduna göre değişir; yüksek yoğunluklu 7/24 kayıt için endurance sınıfı kart tercih edilir. microSD, NVR diskini birebir ikame etmez.</p><button class="add btn" data-name="SD kartlı bağımsız IP kamera paketi">Bu paketi teklif listeme ekle</button></div></article>
+</div><button class="package-arrow package-arrow-next" type="button" id="pkgNext" aria-label="Sonraki paket">›</button></div>
 </section>
 
-<section id="urun">
-<h2>Ürün kataloğu</h2>
-<p>Marka ve ürün türüne göre filtreleyerek ürünleri inceleyebilirsiniz.</p>
-
+<section id="urun" class="fold-section">
+<details>
+<summary><span><strong>Ürün kataloğu</strong><small style="display:block;color:var(--mut);font-weight:400;font-size:.84rem">Marka, model ve ürün türüne göre teknik ürünleri inceleyin · Açmak için dokunun</small></span></summary>
+<div class="fold-content">
 <div class="filter">
 <label>Marka
-<select id="brandFilter">
-<option value="all">Tüm markalar</option>
-<option>Hikvision</option>
-<option>Dahua</option>
-<option>HiLook</option>
-<option>Reolink</option>
-<option>TP-Link</option>
-<option>Uniview</option>
-<option>Diğer</option>
-</select>
+<select id="brandFilter"><option value="all">Tüm markalar</option><option>Hikvision</option><option>Dahua</option><option>HiLook</option><option>Reolink</option><option>TP-Link</option><option>Uniview</option><option>Western Digital</option><option>Diğer</option></select>
 </label>
 <label>Kategori
-<select id="productFilter">
-<option value="all">Tüm kategoriler</option>
-<option value="camera">Kameralar</option>
-<option value="recorder">Kayıt cihazları</option>
-<option value="disk">Güvenlik diskleri</option>
-<option value="network">Ağ ürünleri</option>
-<option value="accessory">Aksesuarlar</option>
-<option value="alarm">Alarm ve diafon</option>
-</select>
+<select id="productFilter"><option value="all">Tüm kategoriler</option><option value="camera">Kameralar</option><option value="recorder">Kayıt cihazları</option><option value="disk">Güvenlik diskleri</option><option value="network">Ağ ürünleri</option><option value="accessory">Aksesuarlar</option><option value="alarm">Alarm ve diafon</option></select>
 </label>
-<label>Arama
-<input id="searchProduct" placeholder="Ürün veya model ara">
-</label>
+<label>Arama<input id="searchProduct" placeholder="Ürün veya model ara"></label>
 </div>
-
 <div class="grid" id="products"></div>
+<p class="small muted" style="margin-top:14px">Ürün görselleri ve teknik bilgiler üretici / ürün sayfalarından alınmıştır. Model varyantına göre lens, bölge ve donanım farklılıkları olabilir.</p>
+</div>
+</details>
 </section>
 
 <section id="hizmet">
-<h2>Hizmetlerimiz</h2>
-<div class="grid">
-<div class="card">
-<h3>📹 Kamera montajı</h3>
-<p>İç ve dış mekân kamera montajı, görüş açısı ve kablolama düzenlemesi.</p>
+<div class="services-intro"><div><div class="service-kicker">UÇTAN UCA GÜVENLİK ALTYAPISI</div><h2>Keşiften devreye almaya, tek noktadan hizmet.</h2></div><p>Her projede önce alanı ve riskleri analiz eder, ardından doğru kamera tipini, kayıt altyapısını ve bağlantı mimarisini belirleriz. Kurulum sonunda sistemi kullanıma hazır şekilde teslim ederiz.</p></div>
+<div class="services-grid">
+<article class="service-card"><div class="service-icon">⌖</div><div class="service-kicker">01 / PLANLAMA</div><h3>Keşif ve projelendirme</h3><p>Kör noktalar, görüş açıları, ışık koşulları, kablo güzergâhı ve kayıt ihtiyacı belirlenerek yerleşim planı hazırlanır.</p></article>
+<article class="service-card"><div class="service-icon">◉</div><div class="service-kicker">02 / MONTAJ</div><h3>IP ve analog kamera kurulumu</h3><p>Dome, bullet, PTZ, Wi-Fi ve 4G kamera çözümleri; uygun montaj, bağlantı ve çevresel koruma ile uygulanır.</p></article>
+<article class="service-card"><div class="service-icon">▣</div><div class="service-kicker">03 / KAYIT</div><h3>NVR, DVR ve SD kart yapılandırması</h3><p>Diskli merkezi kayıt veya kameraya özel microSD kayıt; kayıt takvimi, hareket algılama ve saklama süresi ayarlanır.</p></article>
+<article class="service-card"><div class="service-icon">⌁</div><div class="service-kicker">04 / AĞ</div><h3>Network ve uzaktan erişim</h3><p>PoE switch, router, Wi-Fi köprüleri ve güvenli uzaktan izleme bağlantıları devreye alınır.</p></article>
+<article class="service-card"><div class="service-icon">⛨</div><div class="service-kicker">05 / ENTEGRASYON</div><h3>Alarm ve geçiş kontrol</h3><p>Hırsız alarmı, sensör, siren, görüntülü diafon ve kartlı/şifreli geçiş çözümleri birlikte planlanır.</p></article>
+<article class="service-card"><div class="service-icon">⚙</div><div class="service-kicker">06 / SÜRDÜRÜLEBİLİRLİK</div><h3>Bakım ve teknik servis</h3><p>Görüntü, kayıt, disk sağlığı, bağlantı ve cihaz ayarları kontrol edilir; arıza tespiti ve sistem iyileştirmesi yapılır.</p></article>
 </div>
-<div class="card">
-<h3>💾 NVR ve DVR kurulumu</h3>
-<p>Kayıt cihazı, disk kurulumu ve kayıt ayarları.</p>
-</div>
-<div class="card">
-<h3>📱 Uzaktan izleme</h3>
-<p>Telefon ve bilgisayardan güvenli uzaktan erişim yapılandırması.</p>
-</div>
-<div class="card">
-<h3>🔧 Bakım ve arıza</h3>
-<p>Kamera, kayıt, ağ ve bağlantı sorunlarının giderilmesi.</p>
-</div>
-<div class="card">
-<h3>🛡️ Alarm sistemleri</h3>
-<p>Hırsız alarmı, hareket sensörü ve güvenlik çözümleri.</p>
-</div>
-<div class="card">
-<h3>🏠 Diafon ve geçiş kontrol</h3>
-<p>Görüntülü diafon ve kontrollü giriş sistemleri.</p>
-</div>
-</div>
+<div class="services-bottom"><div><strong>Projenizin ihtiyacını birlikte netleştirelim.</strong><p>İlçe, kamera adedi ve izlenecek alanı paylaşın; size uygun çözümü oluşturalım.</p></div><a href="#teklif" id="serviceQuote">Proje teklifi oluştur ↗</a></div>
 </section>
 
-<section id="hesap">
-<h2>Kayıt süresi hesaplama</h2>
+<section id="hesap" class="fold-section">
+<details>
+<summary><span><strong>Kayıt süresi hesaplama</strong><small style="display:block;color:var(--mut);font-weight:400;font-size:.84rem">Kamera sayısı, bitrate ve disk kapasitesine göre tahmini kayıt gününü hesaplayın · Açmak için dokunun</small></span></summary>
+<div class="fold-content">
 <p>Kamera sayısı ve teknik özelliklere göre yaklaşık disk ihtiyacınızı hesaplayın.</p>
 <div class="sec">
 <div id="hf">
-<label>Kamera sayısı
-<input id="hn" type="number" min="1" max="64" value="4">
-</label>
-<label>Çözünürlük
-<select id="hr">
-<option value="2">2 MP</option>
-<option value="4">4 MP</option>
-<option value="5">5 MP</option>
-<option value="8">8 MP (4K)</option>
-</select>
-</label>
-<label>Video sıkıştırma
-<select id="hc">
-<option value="1">H.265</option>
-<option value="1.8">H.264</option>
-<option value=".75">H.265+ / akıllı kodlama</option>
-</select>
-</label>
-<label>Kamera başına bitrate
-<select id="hb">
-<option value="2">2 Mbps</option>
-<option value="3">3 Mbps</option>
-<option value="4">4 Mbps</option>
-<option value="6">6 Mbps</option>
-<option value="8">8 Mbps</option>
-</select>
-</label>
-<label>FPS
-<select id="hf2">
-<option value="25">25 FPS</option>
-<option value="15">15 FPS</option>
-<option value="10">10 FPS</option>
-</select>
-</label>
-<label>Kayıt türü
-<select id="ht">
-<option value="1">Sürekli (7/24)</option>
-<option value=".3">Hareket algılama (%30 varsayım)</option>
-<option value=".5">Belirli saatler (%50 varsayım)</option>
-</select>
-</label>
-<label>Hard disk
-<select id="hd">
-<option value="1">1 TB</option>
-<option value="2" selected>2 TB</option>
-<option value="4">4 TB</option>
-<option value="6">6 TB</option>
-<option value="8">8 TB</option>
-<option value="10">10 TB</option>
-<option value="12">12 TB</option>
-<option value="16">16 TB</option>
-<option value="20">20 TB</option>
-<option value="24">24 TB</option>
-</select>
-</label>
+<label>Kamera sayısı<input id="hn" type="number" min="1" max="64" value="4"></label>
+<label>Çözünürlük<select id="hr"><option value="2">2 MP</option><option value="4">4 MP</option><option value="5">5 MP</option><option value="8">8 MP (4K)</option></select></label>
+<label>Video sıkıştırma<select id="hc"><option value="1">H.265</option><option value="1.8">H.264</option><option value=".75">H.265+ / akıllı kodlama</option></select></label>
+<label>Kamera başına bitrate<select id="hb"><option value="2">2 Mbps</option><option value="3">3 Mbps</option><option value="4">4 Mbps</option><option value="6">6 Mbps</option><option value="8">8 Mbps</option></select></label>
+<label>FPS<select id="hf2"><option value="25">25 FPS</option><option value="15">15 FPS</option><option value="10">10 FPS</option></select></label>
+<label>Kayıt türü<select id="ht"><option value="1">Sürekli (7/24)</option><option value=".3">Hareket algılama (%30 varsayım)</option><option value=".5">Belirli saatler (%50 varsayım)</option></select></label>
+<label>Hard disk<select id="hd"><option value="1">1 TB</option><option value="2" selected>2 TB</option><option value="4">4 TB</option><option value="6">6 TB</option><option value="8">8 TB</option><option value="10">10 TB</option><option value="12">12 TB</option><option value="16">16 TB</option><option value="20">20 TB</option><option value="24">24 TB</option></select></label>
 </div>
-<div class="res">
-<p>Tahmini kayıt süresi</p>
-<h3 id="h1" class="big"></h3>
-<p id="h2"></p>
-<div id="h3"></div>
-<p class="small">Hesaplama tahminidir. Gerçek süre kamera bitrate ayarı, görüntü hareketliliği, ses kaydı ve kullanılabilir disk kapasitesine göre değişir.</p>
+<div class="res"><p>Tahmini kayıt süresi</p><h3 id="h1" class="big"></h3><p id="h2"></p><div id="h3"></div><p class="small">Hesaplama tahminidir. Gerçek süre kamera bitrate ayarı, görüntü hareketliliği, ses kaydı ve kullanılabilir disk kapasitesine göre değişir.</p></div>
 </div>
 </div>
+</details>
 </section>
 
 <section id="rehber">
@@ -438,7 +525,7 @@ footer{text-align:center;padding:20px 20px 100px;color:var(--mut)}
 Teklif listem <span id="count">0</span>
 </button>
 
-<dialog id="quoteDialog">
+<dialog id="quoteDialog"><span id="teklif"></span>
 <button type="button" id="closeQuote">Kapat ✕</button>
 <h2>Teklif talebi</h2>
 <div id="quoteList"></div>
@@ -496,17 +583,26 @@ const WHATSAPP="905535893795";
 */
 const products=[
 {
-id:"hik-ip-dome",brand:"Hikvision",category:"camera",
-name:"IP Dome Kamera",model:"2 MP / 4 MP / 8 MP",
-spec:"PoE desteği, gece görüşü, H.265 sıkıştırma. İç mekân tavan montajına uygun.",
+id:"hik-ip-bullet",brand:"Hikvision",category:"camera",
+name:"4 MP Smart Hybrid Light Bullet IP Kamera",model:"DS-2CD1043G2-LIU · 2.8 / 4 mm",
+spec:"2560×1440, 1/3” CMOS, H.265+, dahili mikrofon, insan/araç algılama, IP67, IR + beyaz ışık 30 m. Uygun opsiyonel varyantlarda 512 GB microSD.",
+image:"https://down-id.img.susercontent.com/file/id-11134207-7rasf-m59em85wqa8046",
 price:null
+},
+
+{
+id:"hik-dome-4mp",brand:"Hikvision",category:"camera",
+name:"4 MP Smart Hybrid Light Dome IP Kamera",model:"DS-2CD1143G2-LIU · 2.8 / 4 mm",
+spec:"2560×1440, 1/3” CMOS, H.265+, mikrofon, insan/araç algılama, IP67 + IK08, IR/beyaz ışık 30 m. Opsiyonel SD yuvalı varyantlarda 512 GB'a kadar.",
+image:"https://down-my.img.susercontent.com/file/my-11134207-7ras9-mbhmxcsn53pl7f",price:null
 },
 {
-id:"hik-ip-bullet",brand:"Hikvision",category:"camera",
-name:"IP Bullet Kamera",model:"2 MP / 4 MP / 8 MP",
-spec:"Dış mekân kullanımı, IR gece görüşü, IP67 koruma sınıfı bulunan seçenekler.",
-price:null
+id:"hik-wifi-4mp",brand:"Hikvision",category:"camera",
+name:"4 MP Wi-Fi Dış Ortam Kamera",model:"DS-2CV2041G2-IDW",
+spec:"4 MP, 2.4 GHz 802.11 b/g/n Wi-Fi, çift anten, IP66, IR 30 m, çift yönlü ses, RJ45, microSD/microSDXC 512 GB'a kadar.",
+image:"https://i.ebayimg.com/images/g/UwcAAOSwx7BoRPE9/s-l400.jpg",price:null
 },
+
 {
 id:"hik-color",brand:"Hikvision",category:"camera",
 name:"ColorVu Kamera",model:"ColorVu serisi",
@@ -563,8 +659,9 @@ price:null
 },
 {
 id:"hik-nvr",brand:"Hikvision",category:"recorder",
-name:"NVR Kayıt Cihazı",model:"4 / 8 / 16 / 32 kanal",
-spec:"IP kamera kayıt cihazı. PoE ve kanal özellikleri modele göre değişir.",
+name:"8 Kanal 4K PoE NVR",model:"DS-7608NI-K2/8P",
+spec:"8 IP kanal, 8 PoE port, 80 Mbps giriş, H.265+/H.265/H.264+/H.264, HDMI 4K, 2 SATA yuvası (disk başına 16 TB'a kadar).",
+image:"https://ueeshop.ly200-cdn.com/u_file/UPAS/UPAS234/2205/24/products/e336cc87b1.jpg?x-oss-process=image%2Fquality%2Cq_80%2Fresize%2Cm_lfit%2Ch_640%2Cw_640",
 price:null
 },
 {
@@ -575,8 +672,9 @@ price:null
 },
 {
 id:"hik-dvr",brand:"Hikvision",category:"recorder",
-name:"DVR Kayıt Cihazı",model:"4 / 8 / 16 / 32 kanal",
-spec:"Analog HD kamera sistemleri için hibrit kayıt seçenekleri.",
+name:"4 Kanal PoE 4K NVR",model:"DS-7604NI-K1/4P",
+spec:"4 IP kanal, 4 PoE port, 40 Mbps giriş, H.265+/H.265/H.264+/H.264, HDMI 4K, 1 SATA yuvası, disk başına 8 TB'a kadar.",
+image:"https://down-id.img.susercontent.com/file/81138d5d32ef6f8e6c376835a7231033",
 price:null
 },
 {
@@ -592,15 +690,28 @@ spec:"IP kamera sistemleri için ekonomik kayıt çözümü.",
 price:null
 },
 {
-id:"wd-purple",brand:"Diğer",category:"disk",
-name:"WD Purple Güvenlik Diski",model:"1 / 2 / 4 / 6 / 8 TB",
-spec:"7/24 güvenlik kayıt sistemleri için tasarlanmış disk seçenekleri.",
+id:"wd-purple",brand:"Western Digital",category:"disk",
+name:"WD Purple 4 TB Gözetim Diski",model:"WD43PURZ · 3.5” SATA",
+spec:"4 TB, SATA 6 Gb/s, CMR, 5400 RPM, 256 MB önbellek, 175 MB/s'e kadar aktarım, 180 TB/yıl iş yükü, 3 yıl sınırlı garanti.",
+image:"https://i5.walmartimages.cl/asr/05f42e30-6f32-41cc-b3da-e5eed4d3af3c.54aba988f0113d4b51d12e9cd93ddcf4.jpeg?odnBg=FFFFFF&odnHeight=612&odnWidth=612",
 price:null
 },
 {
 id:"seagate-skyhawk",brand:"Diğer",category:"disk",
 name:"Seagate SkyHawk",model:"1 / 2 / 4 / 6 / 8 TB",
 spec:"Gözetim kayıt sistemleri için optimize edilmiş disk seçenekleri.",
+price:null
+},
+{
+id:"hikvision-microsd",brand:"Hikvision",category:"disk",
+name:"Güvenlik Kamerası microSD Kartı",model:"HS-TF-L2 · 32 / 64 / 128 / 256 GB",
+spec:"Video gözetim için microSD kart serisi. Kapasite ve hız sınıfı kart modeline göre değişir; sürekli yoğun kayıt için endurance sınıfı kart ve kamera uyumluluğu kontrol edilmelidir.",
+price:null
+},
+{
+id:"hiksemi-guard-microsd",brand:"HIKSEMI",category:"disk",
+name:"GUARD Gözetim microSD Kartı",model:"HS-TF-L2 · 32 GB – 1 TB varyantlar",
+spec:"Video gözetim için tasarlanmış microSD serisi; üretici 24/7 sürekli kayıt kullanımını belirtir. Kapasite, yazma hızı ve kamera uyumluluğu seçilen varyanta göre doğrulanmalıdır.",
 price:null
 },
 {
@@ -749,30 +860,18 @@ return;
 list.forEach(p=>{
 const card=document.createElement("article");
 card.className="card product";
-const brandEl=document.createElement("div");
-brandEl.className="brand";
-brandEl.textContent=p.brand;
-const title=document.createElement("h3");
-title.textContent=p.name;
-const model=document.createElement("strong");
-model.className="small";
-model.textContent=p.model;
-const spec=document.createElement("p");
-spec.className="spec";
-spec.textContent=p.spec;
-const price=document.createElement("div");
-price.className="price";
-price.textContent=p.price===null?"Fiyat için teklif alın":money(p.price);
-const button=document.createElement("button");
-button.className="btn";
-button.type="button";
-button.textContent="Teklif listeme ekle";
-button.onclick=()=>addCart(p.brand+" "+p.name+" ("+p.model+")",p.price);
-const bottom=document.createElement("div");
-bottom.className="bottom";
-bottom.append(price,button);
-card.append(brandEl,title,model,spec,bottom);
-area.append(card);
+const photo=document.createElement("div");photo.className="product-photo";
+const img=document.createElement("img");
+if(p.image){img.src=p.image;img.alt=p.brand+" "+p.name;img.loading="lazy";img.onerror=()=>{img.remove();photo.innerHTML='<span class="catalog-placeholder">'+(p.category==="camera"?"◉":p.category==="recorder"?"▣":p.category==="disk"?"▤":"⌁")+'</span>'};photo.append(img)}else{photo.innerHTML='<span class="catalog-placeholder">'+(p.category==="camera"?"◉":p.category==="recorder"?"▣":p.category==="disk"?"▤":"⌁")+'</span>'}
+const info=document.createElement("div");info.className="product-info";
+const brandEl=document.createElement("div");brandEl.className="brand";brandEl.textContent=p.brand;
+const title=document.createElement("h3");title.textContent=p.name;
+const model=document.createElement("span");model.className="model-chip";model.textContent=p.model;
+const spec=document.createElement("p");spec.className="spec";spec.textContent=p.spec;
+const price=document.createElement("div");price.className="price";price.textContent=p.price===null?"Fiyat için teklif alın":money(p.price);
+const button=document.createElement("button");button.className="btn";button.type="button";button.textContent="Teklif listeme ekle";button.onclick=()=>addCart(p.brand+" "+p.name+" ("+p.model+")",p.price);
+const bottom=document.createElement("div");bottom.className="bottom";bottom.append(price,button);
+info.append(brandEl,title,model,spec,bottom);card.append(photo,info);area.append(card);
 });
 }
 ["brandFilter","productFilter","searchProduct"].forEach(id=>{
@@ -807,103 +906,75 @@ const area=$("builder");
 area.textContent="";
 const type=selectedType;
 if(type==="install"||type==="camera"){
-area.append(makeField("Kamera sistemi","bSystem",[
-{label:"IP kamera (NVR)",value:"IP / NVR"},
-{label:"Analog HD kamera (DVR)",value:"Analog HD / DVR"}
-]));
-area.append(makeField("Kamera türü","bCamera",[
-{label:"Dome",value:"Dome"},
-{label:"Bullet",value:"Bullet"},
-{label:"PTZ",value:"PTZ"},
-{label:"Wi-Fi",value:"Wi-Fi"},
-{label:"4G / Solar",value:"4G / Solar"}
-]));
-area.append(makeField("Marka tercihi","bBrand",[
-{label:"Marka fark etmez",value:"Marka fark etmez"},
-{label:"Hikvision",value:"Hikvision"},
-{label:"Dahua",value:"Dahua"},
-{label:"HiLook",value:"HiLook"},
-{label:"Reolink",value:"Reolink"},
-{label:"Diğer",value:"Diğer"}
-]));
-area.append(makeField("Çözünürlük","bResolution",[
-{label:"2 MP",value:"2"},
-{label:"4 MP",value:"4"},
-{label:"5 MP",value:"5"},
-{label:"8 MP (4K)",value:"8"}
-]));
-area.append(makeNumber("Kamera adedi","bCount",4,1,32));
-if(type==="install"){
-area.append(makeField("Kayıt cihazı","bRecorder",[
-{label:"Otomatik uyumlu NVR / DVR",value:"Otomatik uyumlu"},
-{label:"PoE NVR tercih ediyorum",value:"PoE NVR"},
-{label:"PoE olmayan NVR",value:"PoE olmayan NVR"}
-]));
-const diskTitle=document.createElement("h3");
-diskTitle.textContent="Hard disk ve kayıt süresi";
-diskTitle.style.marginTop="20px";
-area.append(diskTitle);
-const diskInfo=document.createElement("p");
-diskInfo.className="muted small";
-diskInfo.textContent="Sistem, seçtiğiniz kamera sayısı ve çözünürlüğe göre yaklaşık 30 günlük kayıt için disk önerir.";
-area.append(diskInfo);
-const diskLabel=document.createElement("label");
-diskLabel.textContent="Hard disk kapasitesi";
-const diskSelect=document.createElement("select");
-diskSelect.id="bDisk";
-diskSizes.forEach(x=>diskSelect.add(new Option(x+" TB",x)));
-diskLabel.append(diskSelect);
-area.append(diskLabel);
-const diskGoal=document.createElement("label");
-diskGoal.textContent="Hedef kayıt süresi";
-const goal=document.createElement("select");
-goal.id="bGoal";
-[15,30,45,60,90].forEach(x=>goal.add(new Option(x+" gün",x)));
-goal.value="30";
-diskGoal.append(goal);
-area.append(diskGoal);
-const diskOptions=document.createElement("div");
-diskOptions.id="diskOptions";
-area.append(diskOptions);
-}
+ const systemField=makeField("Kamera altyapısı","bSystem",[
+  {label:"IP kamera sistemi (NVR)",value:"IP / NVR"},
+  {label:"Analog HD kamera sistemi (DVR / XVR)",value:"Analog HD / DVR"}
+ ]);
+ area.append(systemField);
+ const cameraField=makeField("Kamera gövde / bağlantı türü","bCamera",[]);area.append(cameraField);
+ const storageField=makeField("Kayıt yöntemi","bStorage",[]);area.append(storageField);
+ const sdField=makeField("microSD kart kapasitesi","bSdSize",[
+  {label:"128 GB",value:"128 GB"},{label:"256 GB",value:"256 GB"},{label:"512 GB",value:"512 GB"},{label:"Kapasite önerilsin",value:"Kapasite keşifte belirlenecek"}
+ ]);sdField.id="bSdField";sdField.className="sd-capacity-field";area.append(sdField);
+ const brandField=makeField("Marka tercihi","bBrand",[
+  {label:"Marka fark etmez",value:"Marka fark etmez"},{label:"Hikvision",value:"Hikvision"},{label:"Dahua",value:"Dahua"},{label:"HiLook",value:"HiLook"},{label:"Reolink",value:"Reolink"},{label:"Diğer",value:"Diğer"}
+ ]);area.append(brandField);
+ area.append(makeField("Çözünürlük","bResolution",[
+  {label:"2 MP",value:"2"},{label:"4 MP",value:"4"},{label:"5 MP",value:"5"},{label:"8 MP (4K)",value:"8"}
+ ]));
+ area.append(makeNumber("Kamera adedi","bCount",4,1,32));
+ const refreshCompatibility=()=>{
+  const analog=$("bSystem").value==="Analog HD / DVR";
+  const cam=$("bCamera");const oldCam=cam.value;
+  const cameraOptions=analog?[
+   ["Analog HD Dome","Dome"],["Analog HD Bullet","Bullet"],["Analog HD PTZ","PTZ"]
+  ]:[
+   ["IP Dome","Dome"],["IP Bullet","Bullet"],["IP PTZ","PTZ"],["Wi-Fi IP kamera","Wi-Fi"],["4G / Solar IP kamera","4G / Solar"]
+  ];
+  cam.replaceChildren(...cameraOptions.map(x=>new Option(x[0],x[1])));
+  if(cameraOptions.some(x=>x[1]===oldCam))cam.value=oldCam;
+  const st=$("bStorage"),oldStorage=st.value;
+  const storageOptions=analog?[
+   ["DVR / XVR merkezi kayıt","DVR / XVR merkezi kayıt"]
+  ]:[
+   ["NVR merkezi kayıt","NVR merkezi kayıt"],
+   ["Kamera içi microSD yerel kayıt (uyumlu modeller)","microSD kartlı yerel kayıt"],
+   ["microSD + NVR çift kayıt","microSD + NVR çift kayıt"],
+   ["Kayıt cihazı olmadan canlı izleme","kayıt cihazı olmadan canlı izleme"]
+  ];
+  st.replaceChildren(...storageOptions.map(x=>new Option(x[0],x[1])));
+  if(storageOptions.some(x=>x[1]===oldStorage))st.value=oldStorage;
+  $("bSdField").hidden=analog||!st.value.includes("microSD");
+  const diskControls=$("centralDiskControls");
+  if(diskControls)diskControls.hidden=!(st.value.includes("NVR merkezi")||st.value.includes("DVR / XVR"));
+ };
+ refreshCompatibility();
+ $("bSystem").addEventListener("change",()=>{refreshCompatibility();updateBuilder()});
+ $("bCamera").addEventListener("change",updateBuilder);
+ $("bStorage").addEventListener("change",()=>{refreshCompatibility();updateBuilder()});
+ if(type==="install"){
+  const diskControls=document.createElement("div");diskControls.id="centralDiskControls";diskControls.style.gridColumn="1/-1";area.append(diskControls);
+  const diskTitle=document.createElement("h3");diskTitle.textContent="Merkezi kayıt cihazı ve hard disk";diskTitle.style.marginTop="20px";diskControls.append(diskTitle);
+  const diskInfo=document.createElement("p");diskInfo.className="muted small";diskInfo.textContent="Bu alan yalnızca NVR veya DVR/XVR merkezi kayıt seçildiğinde kullanılır.";diskControls.append(diskInfo);
+  const diskLabel=document.createElement("label");diskLabel.textContent="Hard disk kapasitesi";const diskSelect=document.createElement("select");diskSelect.id="bDisk";diskSizes.forEach(x=>diskSelect.add(new Option(x+" TB",x)));diskLabel.append(diskSelect);diskControls.append(diskLabel);
+  const diskGoal=document.createElement("label");diskGoal.textContent="Hedef kayıt süresi";const goal=document.createElement("select");goal.id="bGoal";[15,30,45,60,90].forEach(x=>goal.add(new Option(x+" gün",x)));goal.value="30";diskGoal.append(goal);diskControls.append(diskGoal);
+  const diskOptions=document.createElement("div");diskOptions.id="diskOptions";diskOptions.className="disk-options-grid";diskControls.append(diskOptions);
+ }
 }else if(type==="network"){
-area.append(makeField("Ürün türü","bNetwork",[
-{label:"NVR kayıt cihazı",value:"NVR kayıt cihazı"},
-{label:"DVR / XVR kayıt cihazı",value:"DVR / XVR kayıt cihazı"},
-{label:"Güvenlik hard diski",value:"Güvenlik hard diski"},
-{label:"PoE Switch",value:"PoE Switch"},
-{label:"Router / Modem",value:"Router / Modem"}
-]));
-area.append(makeField("Marka","bBrand",[
-{label:"Marka fark etmez",value:"Marka fark etmez"},
-{label:"Hikvision",value:"Hikvision"},
-{label:"Dahua",value:"Dahua"},
-{label:"HiLook",value:"HiLook"},
-{label:"TP-Link",value:"TP-Link"},
-{label:"Uniview",value:"Uniview"}
-]));
-area.append(makeNumber("Adet","bCount",1,1,99));
+ area.append(makeField("Ürün türü","bNetwork",[
+  {label:"NVR kayıt cihazı",value:"NVR kayıt cihazı"},{label:"DVR / XVR kayıt cihazı",value:"DVR / XVR kayıt cihazı"},{label:"Güvenlik hard diski",value:"Güvenlik hard diski"},{label:"PoE Switch",value:"PoE Switch"},{label:"Router / Modem",value:"Router / Modem"}
+ ]));
+ area.append(makeField("Marka","bBrand",[
+  {label:"Marka fark etmez",value:"Marka fark etmez"},{label:"Hikvision",value:"Hikvision"},{label:"Dahua",value:"Dahua"},{label:"HiLook",value:"HiLook"},{label:"TP-Link",value:"TP-Link"},{label:"Uniview",value:"Uniview"}
+ ]));area.append(makeNumber("Adet","bCount",1,1,99));
 }else{
-area.append(makeField("Ürün türü","bOther",[
-{label:"Hırsız alarm sistemi",value:"Hırsız alarm sistemi"},
-{label:"Görüntülü diafon",value:"Görüntülü diafon"},
-{label:"Geçiş kontrol sistemi",value:"Geçiş kontrol sistemi"},
-{label:"Kartlı / şifreli geçiş",value:"Kartlı / şifreli geçiş"}
-]));
-area.append(makeField("Marka tercihi","bBrand",[
-{label:"Marka fark etmez",value:"Marka fark etmez"},
-{label:"Hikvision",value:"Hikvision"},
-{label:"Dahua",value:"Dahua"},
-{label:"Diğer",value:"Diğer"}
-]));
-area.append(makeNumber("Adet","bCount",1,1,99));
+ area.append(makeField("Ürün türü","bOther",[
+  {label:"Hırsız alarm sistemi",value:"Hırsız alarm sistemi"},{label:"Görüntülü diafon",value:"Görüntülü diafon"},{label:"Geçiş kontrol sistemi",value:"Geçiş kontrol sistemi"},{label:"Kartlı / şifreli geçiş",value:"Kartlı / şifreli geçiş"}
+ ]));
+ area.append(makeField("Marka tercihi","bBrand",[{label:"Marka fark etmez",value:"Marka fark etmez"},{label:"Hikvision",value:"Hikvision"},{label:"Dahua",value:"Dahua"},{label:"Diğer",value:"Diğer"}]));area.append(makeNumber("Adet","bCount",1,1,99));
 }
-const fields=area.querySelectorAll("input,select");
-fields.forEach(el=>el.addEventListener("input",updateBuilder));
-fields.forEach(el=>el.addEventListener("change",updateBuilder));
-if(type==="install"){
-$("bDisk").value=String(diskSelection);
-}
+area.querySelectorAll("input,select").forEach(el=>{el.addEventListener("input",updateBuilder);el.addEventListener("change",updateBuilder)});
+if(type==="install"){$("bDisk").value=String(diskSelection);const st=$("bStorage").value;$("centralDiskControls").hidden=!(st.includes("NVR merkezi")||st.includes("DVR / XVR"));}
 updateBuilder();
 }
 
@@ -935,14 +1006,20 @@ const system=$("bSystem").value;
 const camera=$("bCamera").value;
 const brand=$("bBrand").value;
 const resolution=$("bResolution").value;
-text=count+" adet "+resolution+" MP "+brand+" "+camera+" kamera, "+system+" sistemi";
+const storage=$("bStorage")?$("bStorage").value:"NVR merkezi kayıt";
+const sd=$("bSdSize")?$("bSdSize").value:"";
+const analog=system==="Analog HD / DVR";
+const compatibleRecorder=analog?"DVR / XVR":"NVR";
+text=count+" adet "+resolution+" MP "+brand+" "+(analog?"Analog HD ":"IP ")+camera+" kamera, "+system+" altyapısı; kayıt: "+storage+(storage.includes("microSD")?" (kamera başına "+sd+")":"");
 if(type==="install"){
-const recorder=$("bRecorder").value;
+const recorder=compatibleRecorder;
 const goal=+$("bGoal").value;
-const required=diskRecommendation(count,+resolution,goal);
+const centralRecording=storage.includes("NVR merkezi")||storage.includes("DVR / XVR");
+const required=centralRecording?diskRecommendation(count,+resolution,goal):null;
 const disk=+$("bDisk").value;
 const days=recordingEstimate(count,+resolution,disk);
-text="Kurulumlu sistem: "+text+", "+recorder+", "+disk+" TB hard disk. Montaj dahil teklif.";
+text="Kurulumlu sistem: "+text+(centralRecording?", uyumlu "+recorder+", "+disk+" TB hard disk":", merkezi kayıt cihazı / hard disk seçilmedi")+". Montaj dahil teklif.";
+if(centralRecording){
 const rec=document.createElement("div");
 rec.className="notice";
 rec.textContent="30 gün hedefi için önerilen disk: "+(required?required+" TB":"Birden fazla disk veya daha yüksek kapasiteli çözüm")+".";
@@ -978,6 +1055,7 @@ btn.onclick=()=>{$("bDisk").value=String(d);updateBuilder()};
 item.append(title,val,btn);
 options.append(item);
 });
+}else{result.textContent="Seçilen kayıt yöntemi kameranın kendi microSD kartını kullanır. Her kamera için kart yuvası bulunan IP model ve uygun endurance microSD kart seçilmelidir; DVR/NVR hard diski bu seçime dahil değildir.";}
 }else{
 text="Sadece ürün: "+text+". Montaj dahil değil.";
 }
@@ -1039,65 +1117,53 @@ el.addEventListener("change",calculate);
 });
 calculate();
 
-/* AKILLI ASİSTAN */
+/* AKILLI ASİSTAN — 8 adımlı teknik ihtiyaç analizi */
 const questions=[
-{q:"Nereyi izlemek istiyorsunuz?",a:["Ev","İşyeri","Apartman veya site","Depo veya fabrika"]},
-{q:"Kaç noktayı izleyeceksiniz?",a:["1-2","3-4","5-8","9-16"]},
-{q:"Kablo çekilebilir mi?",a:["Evet","Hayır"]},
-{q:"Kayıtlar kaç gün saklansın?",a:["7","15","30"]}
+{q:"Hangi alanı güvence altına alacağız?",hint:"Kullanım alanı kamera tipi, gövde koruması ve kayıt tasarımını etkiler.",a:[["Ev / villa","Giriş, bahçe, garaj ve yaşam alanları"],["İşyeri / mağaza","Kasa, giriş, satış ve depo alanı"],["Apartman / site","Bina girişi, otopark ve ortak alanlar"],["Ahır / çiftlik","Hayvan bölmeleri, yem deposu ve çevre alanı"],["Depo / fabrika","Geniş saha, yükleme ve üretim alanları"]]},
+{q:"Kaç kamera noktasına ihtiyacınız var?",hint:"NVR kanal sayısı ve disk kapasitesi bu seçime göre hesaplanır.",a:[["1 kamera","Tek kritik nokta"],["2–4 kamera","Küçük alan"],["5–8 kamera","Orta ölçekli alan"],["9–16 kamera","Geniş alan"],["16+ kamera","Çok bölgeli proje"]]},
+{q:"Kamera gövdesi nasıl olmalı?",hint:"Gövde tipi montaj yerine ve görüş açısına göre seçilir.",a:[["Dome","İç mekân, tavan ve koridor"],["Bullet","Dış cephe ve uzun görüş hattı"],["Wi-Fi kamera","Kablo çekilemeyen, Wi-Fi kapsaması olan nokta"],["PTZ / hareketli","Geniş alan, optik yakınlaştırma"],["Karışık / emin değilim","Her noktaya uygun tip seçilsin"]]},
+{q:"Kamera noktalarında enerji ve kablo durumu nedir?",hint:"Wi-Fi kamera da enerji ister; yalnızca veri bağlantısını kablosuz yapar.",a:[["Ethernet + PoE mümkün","Tek kabloyla ağ ve güç"],["Elektrik var, ağ kablosu yok","Wi-Fi veya kablosuz köprü"],["Elektrik yok","Solar / akü / 4G çözümü değerlendirilmeli"],["Kablo çekilebilir","Kablolu altyapı kurulabilir"]]},
+{q:"İnternet ve ağ bağlantısı nasıl?",hint:"Uzaktan izleme için internet gerekir; yerel kayıt internet kesilse de devam edebilir.",a:[["Sabit internet ve güçlü Wi-Fi var","Mevcut modem/router kullanılabilir"],["İnternet var, Wi-Fi zayıf","Access point / kablosuz köprü gerekebilir"],["Sabit internet yok, 4G/5G var","SIM kartlı router veya 4G kamera"],["İnternet yok","Yerel kayıt; uzaktan erişim internet gelene kadar olmaz"]]},
+{q:"Kayıtları nerede saklamak istersiniz?",hint:"microSD her kamerada bulunmaz; ürünün tam model varyantında kart yuvası doğrulanmalıdır.",a:[["Kamera içindeki microSD kartta","NVR olmadan bağımsız yerel kayıt"],["NVR / DVR cihazında","Tek merkezden çoklu kamera kaydı"],["İkisi birlikte","Kamerada yedek + merkezî kayıt"],["Henüz karar vermedim","Maliyet ve güvenilirliğe göre öner"]]},
+{q:"Kayıtları kaç gün saklamalıyız?",hint:"Süre; kamera sayısı, çözünürlük, bitrate ve hareket yoğunluğuna bağlıdır.",a:[["7 gün","Kısa saklama"],["15 gün","Orta saklama"],["30 gün","Standart hedef"],["60 gün","Uzun saklama"],["90 gün","Uzun dönem arşiv"]]},
+{q:"Hangi akıllı özellikler önemli?",hint:"Özellikler seçilen kamera modelinde destekleniyorsa kullanılabilir.",a:[["İnsan / araç algılama","Yanlış alarmı azaltmaya yardımcı"],["Gece renkli görüntü","Beyaz ışık / ColorVu / Full Color"],["Ses dinleme / çift yönlü konuşma","Mikrofon ve hoparlör"],["Hareketli takip / zoom","PTZ ve otomatik takip"],["Temel görüntü yeterli","Ek analitik gerekmiyor"]]}
 ];
 let answers=[];
 function renderWizard(){
-const area=$("wz");
-area.textContent="";
-const step=answers.length;
-$("pr").style.width=(step*25)+"%";
-if(step<4){
-const h=document.createElement("h3");
-h.textContent=questions[step].q;
-area.append(h);
-const buttons=document.createElement("div");
-buttons.className="ch";
-questions[step].a.forEach(value=>{
-const b=document.createElement("button");
-b.type="button";
-b.textContent=step===3?value+" gün":value;
-b.onclick=()=>{answers.push(value);renderWizard()};
-buttons.append(b);
-});
-area.append(buttons);
-}else{
-const count={"1-2":2,"3-4":4,"5-8":8,"9-16":16}[answers[1]];
-const resolution=2;
-const required=diskRecommendation(count,resolution,+answers[3]);
-const system=answers[2]==="Evet"?"kablolu":"Wi-Fi / uygun yerde 4G";
-const h=document.createElement("h3");
-h.textContent=answers[0]+" için önerimiz";
-const p=document.createElement("p");
-p.textContent=count+" kameralı, "+system+" sistem. "+answers[3]+" günlük kayıt hedefi için yaklaşık "+(required?required+" TB":"yüksek kapasiteli disk sistemi")+" önerilir. Hesap 2 MP H.265 varsayımıyla yapılmıştır.";
-const b=document.createElement("button");
-b.className="btn";
-b.type="button";
-b.textContent="Bu sistemi teklif listeme ekle";
-b.onclick=()=>{
-addCart(answers[0]+" · "+count+" kameralı "+system+" sistem · "+answers[3]+" gün kayıt · "+(required||"özel")+" TB disk");
-$("place").value=answers[0];
-$("quoteDialog").showModal();
-};
-const back=document.createElement("button");
-back.type="button";
-back.textContent="Baştan başla";
-back.onclick=()=>{answers=[];renderWizard()};
-area.append(h,p,b,back);
-}
-if(step>0&&step<4){
-const back=document.createElement("button");
-back.type="button";
-back.textContent="Geri";
-back.style.marginLeft="8px";
-back.onclick=()=>{answers.pop();renderWizard()};
-area.append(back);
-}
+ const area=$("wz");area.textContent="";const step=answers.length;$("pr").style.width=(step/questions.length*100)+"%";
+ const eyebrow=document.createElement("div");eyebrow.className="wiz-step";eyebrow.textContent="TEKNİK İHTİYAÇ ANALİZİ · ADIM "+Math.min(step+1,questions.length)+" / "+questions.length;area.append(eyebrow);
+ if(step<questions.length){
+  const intro=document.createElement("div");intro.className="wiz-intro";
+  const copy=document.createElement("div");const h=document.createElement("h3");h.textContent=questions[step].q;const hint=document.createElement("p");hint.textContent=questions[step].hint;hint.style.color="#607286";copy.append(h,hint);
+  const info=document.createElement("div");info.className="wiz-intro-card";const b=document.createElement("b");b.textContent="MILGÖZ SMART DESIGN";const t=document.createElement("span");t.textContent="Yanıtlarınıza göre kamera türü, bağlantı, kayıt yöntemi ve depolama kapasitesini birlikte şekillendiriyoruz.";info.append(b,t);intro.append(copy,info);area.append(intro);
+  const buttons=document.createElement("div");buttons.className="ch";
+  questions[step].a.forEach((entry)=>{const value=entry[0],desc=entry[1];const btn=document.createElement("button");btn.type="button";const title=document.createElement("span");title.className="option-title";title.textContent=value;const detail=document.createElement("span");detail.className="option-desc";detail.textContent=desc;btn.append(title,detail);btn.onclick=()=>{answers.push(value);renderWizard()};buttons.append(btn)});area.append(buttons);
+ }else{
+  const place=answers[0],number=answers[1],camera=answers[2],power=answers[3],network=answers[4],storage=answers[5],days=answers[6],features=answers[7];
+  const counts={"1 kamera":1,"2–4 kamera":4,"5–8 kamera":8,"9–16 kamera":16,"16+ kamera":20};const count=counts[number]||4;const resolution=4;
+  const dayCount=parseInt(days,10)||30;const required=diskRecommendation(count,resolution,dayCount);
+  let topology=(power.includes("PoE")||power.includes("Kablo"))?"PoE IP kamera + NVR":power.includes("Elektrik var")?"Wi-Fi IP kamera + microSD / NVR":power.includes("Elektrik yok")?"Solar / akü destekli 4G kamera":"Kablolu IP altyapı";
+  if(camera==="Dome")topology+="; dome gövde";else if(camera==="Bullet")topology+="; bullet gövde";else if(camera==="Wi-Fi kamera")topology="Wi-Fi IP kamera + yerel microSD kayıt";else if(camera==="PTZ / hareketli")topology+="; PTZ kamera";
+  let record=storage.includes("microSD")?"Kamera başına microSD kart":storage.includes("NVR")?"Merkezî NVR/DVR":storage.includes("İkisi")?"microSD + NVR çift kayıt":"NVR veya microSD, keşif sonrası";
+  const title=document.createElement("h3");title.textContent="İhtiyaç analiziniz tamamlandı";area.append(title);
+  const grid=document.createElement("div");grid.className="wiz-result";
+  const cards=[
+   ["Önerilen altyapı",topology+". "+count+" kamera noktası üzerinden planlama."],
+   ["Kayıt mimarisi",record+". "+dayCount+" günlük saklama hedefi."],
+   ["Depolama yaklaşımı",storage.includes("microSD")?"Her kamerada kart yuvası bulunan tam model seçilmeli. SD kart kapasitesi ve kayıt günü bitrate'e göre belirlenir.":(required?"İlk tahmin: yaklaşık "+required+" TB gözetim diski.":"Disk kapasitesi kamera bitrate'i ve kayıt planına göre özel hesaplanmalı.")],
+   ["Akıllı fonksiyonlar",features+"; bu özellikleri destekleyen model seçimi yapılmalı."]
+  ];
+  cards.forEach((c,i)=>{const el=document.createElement("div");el.className="wiz-result-card"+(i===2?" wide":"");const strong=document.createElement("strong");strong.textContent=c[0];const p=document.createElement("p");p.textContent=c[1];el.append(strong,p);grid.append(el)});
+  const caveat=document.createElement("div");caveat.className="wiz-result-card wide";const strong=document.createElement("strong");strong.textContent="Kurulum öncesi kontrol";const ul=document.createElement("ul");[
+   "Ahır / çiftlikte Wi-Fi sinyali metal çatı, bölme ve mesafeden etkilenebilir; sahada sinyal ölçümü gerekir.",
+   "Wi-Fi kamera da sürekli enerji ister. Elektrik olmayan noktada solar/akü ve 4G çözümü değerlendirilir.",
+   "microSD kart yuvası tüm kameralarda standart değildir; tam model kodu ve donanım varyantı teyit edilmelidir."
+  ].forEach(x=>{const li=document.createElement("li");li.textContent=x;ul.append(li)});caveat.append(strong,ul);grid.append(caveat);area.append(grid);
+  const actions=document.createElement("div");actions.className="wiz-actions";
+  const add=document.createElement("button");add.className="btn";add.type="button";add.textContent="Bu projeyi teklif listeme ekle";add.onclick=()=>{addCart(place+" · "+number+" · "+topology+" · "+record+" · "+dayCount+" gün kayıt · "+features);$("place").value=place.includes("Ahır")?"Depo veya atölye":place;$("quoteDialog").showModal()};
+  const reset=document.createElement("button");reset.type="button";reset.textContent="Yanıtları sıfırla";reset.onclick=()=>{answers=[];renderWizard()};actions.append(add,reset);area.append(actions);
+ }
+ if(step>0&&step<questions.length){const back=document.createElement("button");back.type="button";back.textContent="← Önceki soru";back.style.marginTop="12px";back.onclick=()=>{answers.pop();renderWizard()};area.append(back)}
 }
 renderWizard();
 
@@ -1132,11 +1198,15 @@ window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message),"_bla
 $("formMessage").textContent="WhatsApp açılıyor. Mesajı kontrol edip gönderebilirsiniz.";
 });
 
-/* MENÜ */
-const side=document.querySelector(".side");
-$("mb").onclick=()=>side.classList.toggle("open");
-$("cb").onclick=()=>document.body.classList.toggle("mini");
-side.querySelectorAll("a").forEach(a=>a.onclick=()=>side.classList.remove("open"));
+/* NAVİGASYON — her ekranda sürekli görünür, açılır menü yok */
+document.querySelectorAll("#mainNav a").forEach(a=>a.addEventListener("click",()=>{
+ const target=document.querySelector(a.getAttribute("href"));const details=target&&target.querySelector(":scope > details");if(details)details.open=true;
+ if(a.id==="navQuote"||a.id==="serviceQuote"){setTimeout(()=>$("quoteDialog").showModal(),0)}
+}));
+$("serviceQuote").addEventListener("click",e=>{e.preventDefault();$("quoteDialog").showModal()});
+const packageCarousel=$("packageCarousel");
+$("pkgPrev").onclick=()=>packageCarousel.scrollBy({left:-Math.min(350,packageCarousel.clientWidth*.85),behavior:"smooth"});
+$("pkgNext").onclick=()=>packageCarousel.scrollBy({left:Math.min(350,packageCarousel.clientWidth*.85),behavior:"smooth"});
 
 /* BAŞLANGIÇ */
 renderProducts();
