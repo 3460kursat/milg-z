@@ -1,0 +1,1155 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#063b3a">
+<meta name="description" content="Milgöz Güvenlik Sistemleri. Güvenlik kamerası, alarm, kayıt cihazı, montaj ve teknik servis.">
+<title>Milgöz Güvenlik Sistemleri</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#eef5f1;--card:#fff;--fg:#082b2a;--mut:#4d6b68;
+--line:#d3e3dc;--deep:#063b3a;--lime:#c6f24e;
+--green:#7fb800;--shadow:0 8px 28px #063b3a0b;
+color-scheme:light;box-sizing:border-box;
+padding-top:env(safe-area-inset-top,0px);
+padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media(prefers-color-scheme:dark){
+:root:not([data-theme="light"]){
+--bg:#04201f;--card:#0a302f;--fg:#eaf7f2;
+--mut:#9fbdb6;--line:#1b4a47;--deep:#021514;
+color-scheme:dark
+}}
+:root[data-theme="dark]{
+--bg:#04201f;--card:#0a302f;--fg:#eaf7f2;
+--mut:#9fbdb6;--line:#1b4a47;--deep:#021514;color-scheme:dark
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Outfit,system-ui,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.side{
+background:var(--deep);color:white;padding:14px 18px;
+position:sticky;top:env(safe-area-inset-top,0px);z-index:10;
+display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between
+}
+body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--deep);z-index:11}
+.logo{display:flex;gap:10px;align-items:center;font-size:1.5rem;font-weight:800}
+.logo svg{width:38px;height:38px}
+.side nav{display:none;width:100%}
+.side.open nav{display:block}
+.side a{display:block;color:#cfe5df;text-decoration:none;padding:9px 12px;border-radius:10px}
+.side a:hover{background:var(--lime);color:var(--deep)}
+main{max-width:1100px;margin:auto;padding:20px}
+@media(min-width:900px){
+body{padding-left:232px}
+.side{position:fixed;inset:0 auto 0 0;width:232px;display:block;padding:calc(24px + env(safe-area-inset-top,0px)) 14px;overflow:auto}
+.side nav{display:block;margin-top:26px}
+#mb{display:none}
+body.mini{padding-left:76px}
+.mini .side{width:76px}
+.mini .side nav,.mini .logo span{display:none}
+.mini #cb{margin-top:20px}
+}
+@media(max-width:899px){#cb{display:none}}
+h1{font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.08;margin:0 0 10px}
+h2{font-size:1.7rem;margin:0 0 18px}
+h3{margin:0 0 6px}
+p{margin:0 0 12px;color:var(--mut)}
+section{padding:36px 0;scroll-margin-top:50px}
+.hero{background:var(--deep);color:white;border-radius:30px;padding:clamp(22px,4vw,44px)}
+.hero p{color:#b7d6ce}
+.wiz{background:var(--card);color:var(--fg);border-radius:22px;padding:22px;margin-top:22px}
+.wiz p{color:var(--mut)}
+.prog{height:6px;background:var(--line);border-radius:9px;margin-bottom:18px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--green);transition:width .3s}
+.ch{display:flex;flex-wrap:wrap;gap:10px}
+button{font-weight:600;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);padding:11px 16px}
+button:hover{border-color:var(--green)}
+.btn,button[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:var(--deep)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card,.res,#hf{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px}
+summary{cursor:pointer;padding:16px 20px;font-weight:600;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary:after{content:"+";font-size:1.4rem}
+details[open]>summary:after{content:"−"}
+details[open]{border-color:var(--green)}
+.in{padding:0 20px 16px}
+.sec{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;align-items:start}
+label{display:block;font-weight:600;margin-bottom:12px}
+input,select,textarea{
+width:100%;padding:11px;margin-top:5px;border-radius:12px;
+border:1px solid var(--line);background:var(--bg);color:var(--fg);
+accent-color:var(--green)
+}
+input[type=checkbox],input[type=radio]{width:auto}
+.big{font-size:3rem;margin:0}
+.muted{color:var(--mut);font-size:.88rem}
+.small{font-size:.82rem}
+.tag{display:inline-block;background:#e8f5ce;color:#365b05;border-radius:20px;padding:4px 10px;font-size:.78rem;font-weight:700}
+.price{font-size:1.2rem;font-weight:800;color:var(--deep)}
+[data-theme=dark] .price{color:var(--lime)}
+.product{display:flex;flex-direction:column;gap:10px}
+.product .bottom{margin-top:auto}
+.product .spec{font-size:.87rem;color:var(--mut);min-height:65px}
+.product .brand{font-size:.78rem;color:var(--mut);font-weight:700}
+.product button{width:100%}
+.choice{
+border:1.5px solid var(--line);border-radius:17px;padding:17px;
+background:var(--card);text-align:left;width:100%;
+}
+.choice.active{border-color:var(--green);background:var(--lime);color:var(--deep)}
+.choice strong{display:block;font-size:1.05rem}
+.choice span{display:block;font-size:.83rem;margin-top:5px;opacity:.8}
+.choice-icon{font-size:1.7rem;margin-bottom:5px}
+.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:650px){.category-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.disk-option{border:1px solid var(--line);border-radius:13px;padding:12px;background:var(--bg)}
+.disk-option.recommended{border:2px solid var(--green)}
+.disk-option strong{display:block}
+.disk-option .days{font-size:1.35rem;font-weight:800}
+.notice{background:#edf7d9;color:#355400;border-radius:12px;padding:12px;margin:12px 0;font-size:.9rem}
+.warning{background:#fff0d7;color:#805100;border-radius:12px;padding:12px;margin:12px 0;font-size:.9rem}
+@media(prefers-color-scheme:dark){
+.notice{background:#203b20;color:#d7f5a0}
+.warning{background:#473419;color:#ffe0a3}
+}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:.9rem}
+dialog{
+margin:0 0 0 auto;height:100%;max-height:100%;width:min(460px,100%);
+border:0;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));
+background:var(--bg);color:var(--fg)
+}
+dialog::backdrop{background:#0009}
+.float{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 10px 30px #0005;z-index:8}
+footer{text-align:center;padding:20px 20px 100px;color:var(--mut)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.qty{display:flex;align-items:center;gap:7px}
+.qty button{padding:5px 11px}
+.qty input{width:55px;text-align:center;margin:0}
+.filter{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+@media(min-width:600px){.filter{grid-template-columns:repeat(3,1fr)}}
+.empty{text-align:center;padding:25px;color:var(--mut)}
+[hidden]{display:none!important}
+</style>
+</head>
+
+<body>
+<aside class="side">
+<span class="logo">
+<svg viewBox="0 0 64 64" aria-hidden="true">
+<rect width="64" height="64" rx="18" fill="#c6f24e"/>
+<path d="M8 32Q32 6 56 32Q32 58 8 32Z" fill="#fff"/>
+<circle cx="32" cy="32" r="11" fill="#063b3a"/>
+<circle cx="36" cy="28" r="3.5" fill="#fff"/>
+</svg>
+<span>milgöz</span>
+</span>
+<button id="mb" type="button">Menü</button>
+<button id="cb" type="button" aria-label="Menüyü daralt">⇔</button>
+<nav>
+<a href="#asistan">Akıllı asistan</a>
+<a href="#set">Kendi setini hazırla</a>
+<a href="#paket">Hazır paketler</a>
+<a href="#urun">Ürün kataloğu</a>
+<a href="#hizmet">Hizmetler</a>
+<a href="#hesap">Kayıt hesaplama</a>
+<a href="#rehber">Rehber</a>
+<a href="#sss">Sorular</a>
+</nav>
+</aside>
+
+<main>
+
+<section id="asistan" class="hero">
+<h1>Doğru kamera sistemini birlikte seçelim.</h1>
+<p>Milgöz akıllı asistanı ihtiyacınıza uygun güvenlik sistemini oluştursun.</p>
+<div class="wiz">
+<div class="prog"><i id="pr"></i></div>
+<div id="wz" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="set">
+<h2>Kendi setini hazırla</h2>
+<p>İhtiyacını seç, ürünlerini oluştur ve teklif listene ekle.</p>
+
+<div class="category-grid" id="categoryGrid">
+<button class="choice active" data-type="install">
+<div class="choice-icon">📹</div>
+<strong>Kurulumlu sistem</strong>
+<span>Kamera, kayıt cihazı, disk ve montaj</span>
+</button>
+<button class="choice" data-type="camera">
+<div class="choice-icon">🎥</div>
+<strong>Sadece kamera</strong>
+<span>Tek kamera veya çoklu kamera alımı</span>
+</button>
+<button class="choice" data-type="network">
+<div class="choice-icon">💾</div>
+<strong>Kayıt ve ağ ürünleri</strong>
+<span>NVR, DVR, disk, switch ve aksesuar</span>
+</button>
+<button class="choice" data-type="other">
+<div class="choice-icon">🛡️</div>
+<strong>Diğer güvenlik ürünleri</strong>
+<span>Alarm, diafon ve geçiş kontrol</span>
+</button>
+</div>
+
+<div class="sec" style="margin-top:18px">
+<div class="card">
+<div id="builder"></div>
+</div>
+<div class="res">
+<h3>Sipariş özetiniz</h3>
+<p id="summary"></p>
+<div id="diskResult"></div>
+<div class="notice" id="builderNotice">Seçimlerinizi tamamlayıp listenize ekleyebilirsiniz.</div>
+<button type="button" class="btn" id="addSet">Teklif listeme ekle</button>
+</div>
+</div>
+</section>
+
+<section id="paket">
+<h2>Hazır paketler</h2>
+<div class="grid">
+<div class="card">
+<span class="tag">Başlangıç</span>
+<h3>2 kameralı paket</h3>
+<p>Küçük işletme ve daire girişi için.</p>
+<p class="muted">2 kamera, kayıt cihazı, disk, kablo ve montaj.</p>
+<button class="add" data-name="2 kameralı kurulum paketi" data-price="">Teklif al</button>
+</div>
+<div class="card">
+<span class="tag">En çok tercih edilen</span>
+<h3>4 kameralı paket</h3>
+<p>Ev, ofis ve mağaza için.</p>
+<p class="muted">4 kamera, kayıt cihazı, disk, kablo ve montaj.</p>
+<button class="add" data-name="4 kameralı kurulum paketi" data-price="">Teklif al</button>
+</div>
+<div class="card">
+<span class="tag">Geniş alan</span>
+<h3>8 kameralı paket</h3>
+<p>Depo, atölye ve apartman için.</p>
+<p class="muted">8 kamera, kayıt cihazı, disk, kablo ve montaj.</p>
+<button class="add" data-name="8 kameralı kurulum paketi" data-price="">Teklif al</button>
+</div>
+</div>
+</section>
+
+<section id="urun">
+<h2>Ürün kataloğu</h2>
+<p>Marka ve ürün türüne göre filtreleyerek ürünleri inceleyebilirsiniz.</p>
+
+<div class="filter">
+<label>Marka
+<select id="brandFilter">
+<option value="all">Tüm markalar</option>
+<option>Hikvision</option>
+<option>Dahua</option>
+<option>HiLook</option>
+<option>Reolink</option>
+<option>TP-Link</option>
+<option>Uniview</option>
+<option>Diğer</option>
+</select>
+</label>
+<label>Kategori
+<select id="productFilter">
+<option value="all">Tüm kategoriler</option>
+<option value="camera">Kameralar</option>
+<option value="recorder">Kayıt cihazları</option>
+<option value="disk">Güvenlik diskleri</option>
+<option value="network">Ağ ürünleri</option>
+<option value="accessory">Aksesuarlar</option>
+<option value="alarm">Alarm ve diafon</option>
+</select>
+</label>
+<label>Arama
+<input id="searchProduct" placeholder="Ürün veya model ara">
+</label>
+</div>
+
+<div class="grid" id="products"></div>
+</section>
+
+<section id="hizmet">
+<h2>Hizmetlerimiz</h2>
+<div class="grid">
+<div class="card">
+<h3>📹 Kamera montajı</h3>
+<p>İç ve dış mekân kamera montajı, görüş açısı ve kablolama düzenlemesi.</p>
+</div>
+<div class="card">
+<h3>💾 NVR ve DVR kurulumu</h3>
+<p>Kayıt cihazı, disk kurulumu ve kayıt ayarları.</p>
+</div>
+<div class="card">
+<h3>📱 Uzaktan izleme</h3>
+<p>Telefon ve bilgisayardan güvenli uzaktan erişim yapılandırması.</p>
+</div>
+<div class="card">
+<h3>🔧 Bakım ve arıza</h3>
+<p>Kamera, kayıt, ağ ve bağlantı sorunlarının giderilmesi.</p>
+</div>
+<div class="card">
+<h3>🛡️ Alarm sistemleri</h3>
+<p>Hırsız alarmı, hareket sensörü ve güvenlik çözümleri.</p>
+</div>
+<div class="card">
+<h3>🏠 Diafon ve geçiş kontrol</h3>
+<p>Görüntülü diafon ve kontrollü giriş sistemleri.</p>
+</div>
+</div>
+</section>
+
+<section id="hesap">
+<h2>Kayıt süresi hesaplama</h2>
+<p>Kamera sayısı ve teknik özelliklere göre yaklaşık disk ihtiyacınızı hesaplayın.</p>
+<div class="sec">
+<div id="hf">
+<label>Kamera sayısı
+<input id="hn" type="number" min="1" max="64" value="4">
+</label>
+<label>Çözünürlük
+<select id="hr">
+<option value="2">2 MP</option>
+<option value="4">4 MP</option>
+<option value="5">5 MP</option>
+<option value="8">8 MP (4K)</option>
+</select>
+</label>
+<label>Video sıkıştırma
+<select id="hc">
+<option value="1">H.265</option>
+<option value="1.8">H.264</option>
+<option value=".75">H.265+ / akıllı kodlama</option>
+</select>
+</label>
+<label>Kamera başına bitrate
+<select id="hb">
+<option value="2">2 Mbps</option>
+<option value="3">3 Mbps</option>
+<option value="4">4 Mbps</option>
+<option value="6">6 Mbps</option>
+<option value="8">8 Mbps</option>
+</select>
+</label>
+<label>FPS
+<select id="hf2">
+<option value="25">25 FPS</option>
+<option value="15">15 FPS</option>
+<option value="10">10 FPS</option>
+</select>
+</label>
+<label>Kayıt türü
+<select id="ht">
+<option value="1">Sürekli (7/24)</option>
+<option value=".3">Hareket algılama (%30 varsayım)</option>
+<option value=".5">Belirli saatler (%50 varsayım)</option>
+</select>
+</label>
+<label>Hard disk
+<select id="hd">
+<option value="1">1 TB</option>
+<option value="2" selected>2 TB</option>
+<option value="4">4 TB</option>
+<option value="6">6 TB</option>
+<option value="8">8 TB</option>
+<option value="10">10 TB</option>
+<option value="12">12 TB</option>
+<option value="16">16 TB</option>
+<option value="20">20 TB</option>
+<option value="24">24 TB</option>
+</select>
+</label>
+</div>
+<div class="res">
+<p>Tahmini kayıt süresi</p>
+<h3 id="h1" class="big"></h3>
+<p id="h2"></p>
+<div id="h3"></div>
+<p class="small">Hesaplama tahminidir. Gerçek süre kamera bitrate ayarı, görüntü hareketliliği, ses kaydı ve kullanılabilir disk kapasitesine göre değişir.</p>
+</div>
+</div>
+</section>
+
+<section id="rehber">
+<h2>Güvenlik kamera rehberi</h2>
+<details>
+<summary>Mekânınıza göre çözüm</summary>
+<div class="in">
+<h3>Ev ve villa</h3><p>Kapı, bahçe, otopark ve çevre takibi.</p>
+<h3>Mağaza ve ofis</h3><p>Kasa, giriş ve raf alanları.</p>
+<h3>Apartman ve site</h3><p>Giriş, otopark ve ortak alanlar.</p>
+<h3>Depo ve fabrika</h3><p>Geniş alan, yükleme kapısı ve çevre hattı.</p>
+</div>
+</details>
+<details>
+<summary>Hangi kamera nerede kullanılır?</summary>
+<div class="in">
+<table>
+<tr><th>Dome</th><td>İç mekân ve tavan montajı.</td></tr>
+<tr><th>Bullet</th><td>Dış mekân ve belirli bir yöne bakış.</td></tr>
+<tr><th>PTZ</th><td>Geniş alanı döndürerek ve yakınlaştırarak izleme.</td></tr>
+<tr><th>Wi-Fi</th><td>Veri kablosu çekilemeyen noktalar.</td></tr>
+<tr><th>4G / Solar</th><td>İnternet altyapısı olmayan alanlar. Elektrik ihtiyacı modeline göre değişir.</td></tr>
+</table>
+</div>
+</details>
+<details>
+<summary>Çalışma sürecimiz</summary>
+<div class="in">
+<ol>
+<li><b>İhtiyaç görüşmesi:</b> İzlenecek alanları belirleriz.</li>
+<li><b>Keşif ve teklif:</b> Malzeme ve işçilik teklifini sunarız.</li>
+<li><b>Kurulum:</b> Onay sonrası montaj ve ayarları yaparız.</li>
+<li><b>Teslim:</b> Telefonda izleme ve kayıt kullanımını gösteririz.</li>
+</ol>
+</div>
+</details>
+</section>
+
+<section id="sss">
+<h2>Sık sorulan sorular</h2>
+<details><summary>Telefondan canlı izleyebilir miyim?</summary><div class="in"><p>Evet. Uyumlu cihazlarda internet üzerinden canlı görüntü ve kayıt izlenebilir.</p></div></details>
+<details><summary>Kayıtlar kaç gün saklanır?</summary><div class="in"><p>Kamera sayısı, bitrate ve disk kapasitesine göre değişir. Hesaplama aracımızdan tahmini süreyi görebilirsiniz.</p></div></details>
+<details><summary>Wi-Fi kamera mı, kablolu mu?</summary><div class="in"><p>Kablolu sistemler genellikle daha kararlıdır. Kablo çekilemeyen alanlarda Wi-Fi veya 4G modeller değerlendirilebilir.</p></div></details>
+<details><summary>Sadece ürün satın alabilir miyim?</summary><div class="in"><p>Evet. Ürünleri listenize ekleyip montaj olmadan ürün teklifi isteyebilirsiniz.</p></div></details>
+<details><summary>Kamera sokağı görebilir mi?</summary><div class="in"><p>Kameralar mümkün olduğunca kendi alanınızı görecek şekilde konumlandırılmalıdır. Kişisel verilerin korunmasına ilişkin yükümlülükler dikkate alınmalıdır.</p></div></details>
+</section>
+
+</main>
+
+<footer>
+<strong>Milgöz Güvenlik Sistemleri</strong><br>
+İstanbul'da güvenlik kamerası kurulumu ve teknik servis.
+</footer>
+
+<button type="button" class="btn float" id="openQuote">
+Teklif listem <span id="count">0</span>
+</button>
+
+<dialog id="quoteDialog">
+<button type="button" id="closeQuote">Kapat ✕</button>
+<h2>Teklif talebi</h2>
+<div id="quoteList"></div>
+<div class="notice">Listenizdeki ürünleri ve montaj taleplerinizi WhatsApp üzerinden bize iletebilirsiniz.</div>
+
+<form id="quoteForm">
+<label>Adınız
+<input id="customerName" required placeholder="Adınız soyadınız">
+</label>
+<label>Telefon numaranız
+<input id="customerPhone" type="tel" placeholder="05XX XXX XX XX">
+</label>
+<label>Semt / İlçe
+<input id="district" required placeholder="Örn. Silivri">
+</label>
+<label>Uygulama alanı
+<select id="place">
+<option>Ev</option>
+<option>İşyeri</option>
+<option>Apartman veya site</option>
+<option>Depo veya atölye</option>
+<option>Diğer</option>
+</select>
+</label>
+<label>Montaj tercihi
+<select id="installation">
+<option>Montaj dahil teklif istiyorum</option>
+<option>Sadece ürün satın almak istiyorum</option>
+<option>Önce keşif yapılmasını istiyorum</option>
+</select>
+</label>
+<label>Notunuz
+<textarea id="customerNote" rows="3" placeholder="Eklemek istedikleriniz..."></textarea>
+</label>
+<label class="small">
+<input type="checkbox" id="privacy" required>
+Teklif talebimin iletilmesi için bilgilerimin işlenmesine ilişkin aydınlatma metnini okudum.
+</label>
+<button class="btn" type="submit" style="width:100%">WhatsApp'tan teklif iste</button>
+<p id="formMessage" role="status"></p>
+</form>
+</dialog>
+
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+
+/* WHATSAPP NUMARASI: KENDİ NUMARANIZI KONTROL EDİN */
+const WHATSAPP="905535893795";
+
+/* ÜRÜN KATALOĞU
+   price: null ise fiyat bilgisi girilmemiş demektir.
+   Gerçek satış fiyatlarını buradan düzenleyebilirsiniz.
+*/
+const products=[
+{
+id:"hik-ip-dome",brand:"Hikvision",category:"camera",
+name:"IP Dome Kamera",model:"2 MP / 4 MP / 8 MP",
+spec:"PoE desteği, gece görüşü, H.265 sıkıştırma. İç mekân tavan montajına uygun.",
+price:null
+},
+{
+id:"hik-ip-bullet",brand:"Hikvision",category:"camera",
+name:"IP Bullet Kamera",model:"2 MP / 4 MP / 8 MP",
+spec:"Dış mekân kullanımı, IR gece görüşü, IP67 koruma sınıfı bulunan seçenekler.",
+price:null
+},
+{
+id:"hik-color",brand:"Hikvision",category:"camera",
+name:"ColorVu Kamera",model:"ColorVu serisi",
+spec:"Uygun modellerde düşük ışıkta renkli görüntü ve akıllı gece görüşü.",
+price:null
+},
+{
+id:"hik-ptz",brand:"Hikvision",category:"camera",
+name:"PTZ Kamera",model:"PTZ serisi",
+spec:"Pan, tilt ve zoom. Geniş alanları hareketli olarak izleme.",
+price:null
+},
+{
+id:"dahua-dome",brand:"Dahua",category:"camera",
+name:"IP Dome Kamera",model:"2 MP / 4 MP / 8 MP",
+spec:"PoE, gece görüşü ve H.265 destekli farklı model seçenekleri.",
+price:null
+},
+{
+id:"dahua-bullet",brand:"Dahua",category:"camera",
+name:"IP Bullet Kamera",model:"2 MP / 4 MP / 8 MP",
+spec:"Dış ortam gövdesi, IR gece görüşü ve farklı lens seçenekleri.",
+price:null
+},
+{
+id:"dahua-full",brand:"Dahua",category:"camera",
+name:"Full Color Kamera",model:"Full Color serisi",
+spec:"Düşük ışıkta renkli görüntü sunan modeller.",
+price:null
+},
+{
+id:"hilook-dome",brand:"HiLook",category:"camera",
+name:"IP Dome Kamera",model:"2 MP / 4 MP",
+spec:"Ekonomik IP kamera çözümü, PoE destekli modeller.",
+price:null
+},
+{
+id:"hilook-bullet",brand:"HiLook",category:"camera",
+name:"IP Bullet Kamera",model:"2 MP / 4 MP",
+spec:"Dış ortam kullanımı, IR gece görüşü ve ağ bağlantısı.",
+price:null
+},
+{
+id:"reolink-wifi",brand:"Reolink",category:"camera",
+name:"Wi-Fi Kamera",model:"Wi-Fi serisi",
+spec:"Kablosuz ağ üzerinden bağlantı, uygulama ile uzaktan izleme.",
+price:null
+},
+{
+id:"reolink-solar",brand:"Reolink",category:"camera",
+name:"Solar / 4G Kamera",model:"Solar serisi",
+spec:"Altyapı olmayan alanlar için uygun model seçenekleri.",
+price:null
+},
+{
+id:"hik-nvr",brand:"Hikvision",category:"recorder",
+name:"NVR Kayıt Cihazı",model:"4 / 8 / 16 / 32 kanal",
+spec:"IP kamera kayıt cihazı. PoE ve kanal özellikleri modele göre değişir.",
+price:null
+},
+{
+id:"dahua-nvr",brand:"Dahua",category:"recorder",
+name:"NVR Kayıt Cihazı",model:"4 / 8 / 16 / 32 kanal",
+spec:"IP kamera desteği, uzaktan izleme ve ağ üzerinden kayıt.",
+price:null
+},
+{
+id:"hik-dvr",brand:"Hikvision",category:"recorder",
+name:"DVR Kayıt Cihazı",model:"4 / 8 / 16 / 32 kanal",
+spec:"Analog HD kamera sistemleri için hibrit kayıt seçenekleri.",
+price:null
+},
+{
+id:"dahua-dvr",brand:"Dahua",category:"recorder",
+name:"XVR / DVR Kayıt Cihazı",model:"4 / 8 / 16 kanal",
+spec:"Uyumlu analog HD kamera formatlarını destekleyen kayıt cihazları.",
+price:null
+},
+{
+id:"hilook-nvr",brand:"HiLook",category:"recorder",
+name:"NVR Kayıt Cihazı",model:"4 / 8 kanal",
+spec:"IP kamera sistemleri için ekonomik kayıt çözümü.",
+price:null
+},
+{
+id:"wd-purple",brand:"Diğer",category:"disk",
+name:"WD Purple Güvenlik Diski",model:"1 / 2 / 4 / 6 / 8 TB",
+spec:"7/24 güvenlik kayıt sistemleri için tasarlanmış disk seçenekleri.",
+price:null
+},
+{
+id:"seagate-skyhawk",brand:"Diğer",category:"disk",
+name:"Seagate SkyHawk",model:"1 / 2 / 4 / 6 / 8 TB",
+spec:"Gözetim kayıt sistemleri için optimize edilmiş disk seçenekleri.",
+price:null
+},
+{
+id:"tplink-poe",brand:"TP-Link",category:"network",
+name:"PoE Switch",model:"4 / 8 / 16 port",
+spec:"IP kameralara ağ bağlantısı ve uygun modellerde PoE güç aktarımı.",
+price:null
+},
+{
+id:"uniview-switch",brand:"Uniview",category:"network",
+name:"PoE Switch",model:"4 / 8 / 16 port",
+spec:"Kamera ağları için PoE switch çözümleri.",
+price:null
+},
+{
+id:"network-router",brand:"Diğer",category:"network",
+name:"Router / Modem",model:"Çeşitli modeller",
+spec:"Uzaktan erişim ve kamera ağı için bağlantı ekipmanları.",
+price:null
+},
+{
+id:"cable",brand:"Diğer",category:"accessory",
+name:"Güvenlik Kamera Kablosu",model:"CAT6 / Koaksiyel",
+spec:"IP ve analog sistemler için kablo seçenekleri.",
+price:null
+},
+{
+id:"connector",brand:"Diğer",category:"accessory",
+name:"Konnektör ve Bağlantı",model:"RJ45 / BNC / DC",
+spec:"Kamera ve kayıt sistemi bağlantı aksesuarları.",
+price:null
+},
+{
+id:"box",brand:"Diğer",category:"accessory",
+name:"Buat ve Kamera Ayağı",model:"İç / dış mekân",
+spec:"Kablo koruma ve montaj aksesuarları.",
+price:null
+},
+{
+id:"alarm",brand:"Diğer",category:"alarm",
+name:"Hırsız Alarm Sistemi",model:"Kablolu / Kablosuz",
+spec:"Alarm paneli, sensör, siren ve kumanda seçenekleri.",
+price:null
+},
+{
+id:"intercom",brand:"Diğer",category:"alarm",
+name:"Görüntülü Diafon",model:"Apartman / Villa",
+spec:"Görüntülü konuşma ve kapı kontrol sistemleri.",
+price:null
+},
+{
+id:"access",brand:"Diğer",category:"alarm",
+name:"Geçiş Kontrol Sistemi",model:"Kartlı / Şifreli",
+spec:"Kapı geçiş kontrolü ve kullanıcı yetkilendirme.",
+price:null
+}
+];
+
+/* TEKLİF LİSTESİ */
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem("milgoz_cart")||"[]")}catch(e){cart=[]}
+if(!Array.isArray(cart))cart=[];
+
+function saveCart(){
+try{localStorage.setItem("milgoz_cart",JSON.stringify(cart))}catch(e){}
+renderCart();
+}
+function addCart(name,price=null,qty=1){
+const found=cart.find(x=>x.name===name);
+if(found)found.qty+=qty;
+else cart.push({name,price,qty});
+saveCart();
+}
+function removeCart(i){cart.splice(i,1);saveCart()}
+function changeQty(i,q){
+if(q<=0)return removeCart(i);
+cart[i].qty=Math.min(99,q);
+saveCart();
+}
+function renderCart(){
+$("count").textContent=cart.reduce((s,x)=>s+x.qty,0);
+$("quoteList").textContent="";
+if(!cart.length){
+const p=document.createElement("p");
+p.className="empty";
+p.textContent="Listeniz boş. Ürün veya set ekleyebilirsiniz.";
+$("quoteList").append(p);
+return;
+}
+cart.forEach((x,i)=>{
+const box=document.createElement("div");
+box.className="card";
+box.style.marginBottom="10px";
+const name=document.createElement("strong");
+name.textContent=x.name;
+const row=document.createElement("div");
+row.className="row between";
+const qty=document.createElement("div");
+qty.className="qty";
+const minus=document.createElement("button");
+minus.textContent="−";
+minus.type="button";
+minus.onclick=()=>changeQty(i,x.qty-1);
+const number=document.createElement("input");
+number.type="number";number.min="1";number.max="99";number.value=x.qty;
+number.onchange=()=>changeQty(i,Math.max(1,+number.value||1));
+const plus=document.createElement("button");
+plus.textContent="+";
+plus.type="button";
+plus.onclick=()=>changeQty(i,x.qty+1);
+qty.append(minus,number,plus);
+const del=document.createElement("button");
+del.type="button";del.textContent="Sil";
+del.onclick=()=>removeCart(i);
+row.append(qty,del);
+box.append(name,row);
+if(x.price!==null&&x.price!==undefined){
+const p=document.createElement("p");
+p.className="muted";
+p.textContent="Birim fiyat: "+money(x.price);
+box.append(p);
+}
+$("quoteList").append(box);
+});
+}
+function money(v){
+return new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY",maximumFractionDigits:2}).format(v);
+}
+
+/* ÜRÜN KATALOĞU */
+function renderProducts(){
+const brand=$("brandFilter").value;
+const cat=$("productFilter").value;
+const search=$("searchProduct").value.toLocaleLowerCase("tr-TR");
+const area=$("products");
+area.textContent="";
+const list=products.filter(p=>
+(brand==="all"||p.brand===brand)&&
+(cat==="all"||p.category===cat)&&
+(p.name+" "+p.brand+" "+p.model+" "+p.spec).toLocaleLowerCase("tr-TR").includes(search)
+);
+if(!list.length){
+area.innerHTML='<div class="empty">Aramanızla eşleşen ürün bulunamadı.</div>';
+return;
+}
+list.forEach(p=>{
+const card=document.createElement("article");
+card.className="card product";
+const brandEl=document.createElement("div");
+brandEl.className="brand";
+brandEl.textContent=p.brand;
+const title=document.createElement("h3");
+title.textContent=p.name;
+const model=document.createElement("strong");
+model.className="small";
+model.textContent=p.model;
+const spec=document.createElement("p");
+spec.className="spec";
+spec.textContent=p.spec;
+const price=document.createElement("div");
+price.className="price";
+price.textContent=p.price===null?"Fiyat için teklif alın":money(p.price);
+const button=document.createElement("button");
+button.className="btn";
+button.type="button";
+button.textContent="Teklif listeme ekle";
+button.onclick=()=>addCart(p.brand+" "+p.name+" ("+p.model+")",p.price);
+const bottom=document.createElement("div");
+bottom.className="bottom";
+bottom.append(price,button);
+card.append(brandEl,title,model,spec,bottom);
+area.append(card);
+});
+}
+["brandFilter","productFilter","searchProduct"].forEach(id=>{
+$(id).addEventListener(id==="searchProduct"?"input":"change",renderProducts);
+});
+
+/* SET OLUŞTURUCU */
+let selectedType="install";
+const diskSizes=[1,2,4,6,8,10,12,16,20,24];
+let diskSelection=4;
+
+function makeField(label,id,options){
+const wrap=document.createElement("label");
+wrap.textContent=label;
+const select=document.createElement("select");
+select.id=id;
+options.forEach(o=>select.add(new Option(o.label,o.value)));
+wrap.append(select);
+return wrap;
+}
+function makeNumber(label,id,value,min,max){
+const wrap=document.createElement("label");
+wrap.textContent=label;
+const input=document.createElement("input");
+input.type="number";input.id=id;input.value=value;
+input.min=min;input.max=max;
+wrap.append(input);
+return wrap;
+}
+function setBuilder(){
+const area=$("builder");
+area.textContent="";
+const type=selectedType;
+if(type==="install"||type==="camera"){
+area.append(makeField("Kamera sistemi","bSystem",[
+{label:"IP kamera (NVR)",value:"IP / NVR"},
+{label:"Analog HD kamera (DVR)",value:"Analog HD / DVR"}
+]));
+area.append(makeField("Kamera türü","bCamera",[
+{label:"Dome",value:"Dome"},
+{label:"Bullet",value:"Bullet"},
+{label:"PTZ",value:"PTZ"},
+{label:"Wi-Fi",value:"Wi-Fi"},
+{label:"4G / Solar",value:"4G / Solar"}
+]));
+area.append(makeField("Marka tercihi","bBrand",[
+{label:"Marka fark etmez",value:"Marka fark etmez"},
+{label:"Hikvision",value:"Hikvision"},
+{label:"Dahua",value:"Dahua"},
+{label:"HiLook",value:"HiLook"},
+{label:"Reolink",value:"Reolink"},
+{label:"Diğer",value:"Diğer"}
+]));
+area.append(makeField("Çözünürlük","bResolution",[
+{label:"2 MP",value:"2"},
+{label:"4 MP",value:"4"},
+{label:"5 MP",value:"5"},
+{label:"8 MP (4K)",value:"8"}
+]));
+area.append(makeNumber("Kamera adedi","bCount",4,1,32));
+if(type==="install"){
+area.append(makeField("Kayıt cihazı","bRecorder",[
+{label:"Otomatik uyumlu NVR / DVR",value:"Otomatik uyumlu"},
+{label:"PoE NVR tercih ediyorum",value:"PoE NVR"},
+{label:"PoE olmayan NVR",value:"PoE olmayan NVR"}
+]));
+const diskTitle=document.createElement("h3");
+diskTitle.textContent="Hard disk ve kayıt süresi";
+diskTitle.style.marginTop="20px";
+area.append(diskTitle);
+const diskInfo=document.createElement("p");
+diskInfo.className="muted small";
+diskInfo.textContent="Sistem, seçtiğiniz kamera sayısı ve çözünürlüğe göre yaklaşık 30 günlük kayıt için disk önerir.";
+area.append(diskInfo);
+const diskLabel=document.createElement("label");
+diskLabel.textContent="Hard disk kapasitesi";
+const diskSelect=document.createElement("select");
+diskSelect.id="bDisk";
+diskSizes.forEach(x=>diskSelect.add(new Option(x+" TB",x)));
+diskLabel.append(diskSelect);
+area.append(diskLabel);
+const diskGoal=document.createElement("label");
+diskGoal.textContent="Hedef kayıt süresi";
+const goal=document.createElement("select");
+goal.id="bGoal";
+[15,30,45,60,90].forEach(x=>goal.add(new Option(x+" gün",x)));
+goal.value="30";
+diskGoal.append(goal);
+area.append(diskGoal);
+const diskOptions=document.createElement("div");
+diskOptions.id="diskOptions";
+area.append(diskOptions);
+}
+}else if(type==="network"){
+area.append(makeField("Ürün türü","bNetwork",[
+{label:"NVR kayıt cihazı",value:"NVR kayıt cihazı"},
+{label:"DVR / XVR kayıt cihazı",value:"DVR / XVR kayıt cihazı"},
+{label:"Güvenlik hard diski",value:"Güvenlik hard diski"},
+{label:"PoE Switch",value:"PoE Switch"},
+{label:"Router / Modem",value:"Router / Modem"}
+]));
+area.append(makeField("Marka","bBrand",[
+{label:"Marka fark etmez",value:"Marka fark etmez"},
+{label:"Hikvision",value:"Hikvision"},
+{label:"Dahua",value:"Dahua"},
+{label:"HiLook",value:"HiLook"},
+{label:"TP-Link",value:"TP-Link"},
+{label:"Uniview",value:"Uniview"}
+]));
+area.append(makeNumber("Adet","bCount",1,1,99));
+}else{
+area.append(makeField("Ürün türü","bOther",[
+{label:"Hırsız alarm sistemi",value:"Hırsız alarm sistemi"},
+{label:"Görüntülü diafon",value:"Görüntülü diafon"},
+{label:"Geçiş kontrol sistemi",value:"Geçiş kontrol sistemi"},
+{label:"Kartlı / şifreli geçiş",value:"Kartlı / şifreli geçiş"}
+]));
+area.append(makeField("Marka tercihi","bBrand",[
+{label:"Marka fark etmez",value:"Marka fark etmez"},
+{label:"Hikvision",value:"Hikvision"},
+{label:"Dahua",value:"Dahua"},
+{label:"Diğer",value:"Diğer"}
+]));
+area.append(makeNumber("Adet","bCount",1,1,99));
+}
+const fields=area.querySelectorAll("input,select");
+fields.forEach(el=>el.addEventListener("input",updateBuilder));
+fields.forEach(el=>el.addEventListener("change",updateBuilder));
+if(type==="install"){
+$("bDisk").value=String(diskSelection);
+}
+updateBuilder();
+}
+
+function recordingEstimate(count,resolution,disk){
+/* Ortalama H.265 bitrate varsayımları:
+   2 MP: 2 Mbps, 4 MP: 4 Mbps,
+   5 MP: 5 Mbps, 8 MP: 8 Mbps.
+   1 Mbps yaklaşık 10.8 GB/gün.
+*/
+const bitrate=Number(resolution);
+const daily=count*bitrate*10.8;
+const usable=disk*950;
+return usable/daily;
+}
+function diskRecommendation(count,resolution,goal){
+return diskSizes.find(d=>recordingEstimate(count,resolution,d)>=goal)||null;
+}
+function updateBuilder(){
+const type=selectedType;
+const summary=$("summary");
+const result=$("diskResult");
+const notice=$("builderNotice");
+result.textContent="";
+notice.textContent="Seçimlerinizi tamamlayıp listenize ekleyebilirsiniz.";
+let text="";
+if(type==="install"||type==="camera"){
+const count=Math.min(32,Math.max(1,+$("bCount").value||1));
+const system=$("bSystem").value;
+const camera=$("bCamera").value;
+const brand=$("bBrand").value;
+const resolution=$("bResolution").value;
+text=count+" adet "+resolution+" MP "+brand+" "+camera+" kamera, "+system+" sistemi";
+if(type==="install"){
+const recorder=$("bRecorder").value;
+const goal=+$("bGoal").value;
+const required=diskRecommendation(count,+resolution,goal);
+const disk=+$("bDisk").value;
+const days=recordingEstimate(count,+resolution,disk);
+text="Kurulumlu sistem: "+text+", "+recorder+", "+disk+" TB hard disk. Montaj dahil teklif.";
+const rec=document.createElement("div");
+rec.className="notice";
+rec.textContent="30 gün hedefi için önerilen disk: "+(required?required+" TB":"Birden fazla disk veya daha yüksek kapasiteli çözüm")+".";
+result.append(rec);
+const actual=document.createElement("p");
+actual.textContent="Seçilen "+disk+" TB disk ile yaklaşık "+Math.floor(days)+" gün kayıt.";
+result.append(actual);
+if(days<goal){
+const warn=document.createElement("div");
+warn.className="warning";
+warn.textContent="Seçtiğiniz disk "+goal+" günlük kayıt hedefini karşılamıyor. En az "+(required?required+" TB":"daha yüksek kapasiteli disk sistemi")+" öneriyoruz.";
+result.append(warn);
+}else{
+const ok=document.createElement("div");
+ok.className="notice";
+ok.textContent="Seçtiğiniz disk hedeflenen kayıt süresini karşılıyor.";
+result.append(ok);
+}
+const options=$("diskOptions");
+options.textContent="";
+diskSizes.forEach(d=>{
+const days=Math.floor(recordingEstimate(count,+resolution,d));
+const item=document.createElement("div");
+item.className="disk-option"+(d===required?" recommended":"");
+const title=document.createElement("strong");
+title.textContent=d+" TB"+(d===required?" · ÖNERİLEN":"");
+const val=document.createElement("div");
+val.className="days";
+val.textContent=days+" gün";
+const btn=document.createElement("button");
+btn.type="button";btn.textContent="Bu diski seç";
+btn.onclick=()=>{$("bDisk").value=String(d);updateBuilder()};
+item.append(title,val,btn);
+options.append(item);
+});
+}else{
+text="Sadece ürün: "+text+". Montaj dahil değil.";
+}
+}else if(type==="network"){
+text=$("bBrand").value+" "+$("bNetwork").value+" · "+$("bCount").value+" adet";
+}else{
+text=$("bBrand").value+" "+$("bOther").value+" · "+$("bCount").value+" adet";
+}
+summary.textContent=text;
+}
+$("categoryGrid").querySelectorAll("button").forEach(btn=>{
+btn.onclick=()=>{
+selectedType=btn.dataset.type;
+$("categoryGrid").querySelectorAll("button").forEach(b=>b.classList.toggle("active",b===btn));
+setBuilder();
+};
+});
+
+$("addSet").onclick=()=>{
+const text=$("summary").textContent;
+if(!text)return;
+addCart(text);
+$("builderNotice").textContent="Seçiminiz teklif listenize eklendi.";
+};
+setBuilder();
+
+/* HAZIR PAKETLER */
+document.querySelectorAll(".add").forEach(btn=>{
+btn.addEventListener("click",()=>{
+addCart(btn.dataset.name||btn.dataset.u,null);
+btn.textContent="Listeye eklendi ✓";
+});
+});
+
+/* KAYIT SÜRESİ HESAPLAMA */
+function calculate(){
+const count=Math.min(64,Math.max(1,+$("hn").value||1));
+const resolution=+$("hr").value;
+const compression=+$("hc").value;
+const bitrate=+$("hb").value;
+const fps=+$("hf2").value;
+const mode=+$("ht").value;
+const disk=+$("hd").value;
+/* Bitrate seçimi temel değer kabul edilir.
+   FPS değişimi 25 FPS'e göre ölçeklenir. */
+const daily=count*bitrate*10.8*compression*(fps/25)*mode;
+const days=disk*950/daily;
+const required=daily*30/950;
+$("h1").textContent=days<10?days.toFixed(1).replace(".",",")+" gün":Math.floor(days)+" gün";
+$("h2").textContent="Yaklaşık "+Math.round(daily)+" GB/gün tüketim. 30 günlük kayıt için "+required.toFixed(1).replace(".",",")+" TB kullanılabilir kapasite gerekir.";
+const recommended=diskSizes.find(d=>d*950>=daily*30);
+$("h3").textContent=recommended?
+"30 gün için önerilen disk: "+recommended+" TB":
+"30 gün için birden fazla disk veya daha yüksek kapasiteli depolama gerekebilir.";
+}
+document.querySelectorAll("#hf input,#hf select").forEach(el=>{
+el.addEventListener("input",calculate);
+el.addEventListener("change",calculate);
+});
+calculate();
+
+/* AKILLI ASİSTAN */
+const questions=[
+{q:"Nereyi izlemek istiyorsunuz?",a:["Ev","İşyeri","Apartman veya site","Depo veya fabrika"]},
+{q:"Kaç noktayı izleyeceksiniz?",a:["1-2","3-4","5-8","9-16"]},
+{q:"Kablo çekilebilir mi?",a:["Evet","Hayır"]},
+{q:"Kayıtlar kaç gün saklansın?",a:["7","15","30"]}
+];
+let answers=[];
+function renderWizard(){
+const area=$("wz");
+area.textContent="";
+const step=answers.length;
+$("pr").style.width=(step*25)+"%";
+if(step<4){
+const h=document.createElement("h3");
+h.textContent=questions[step].q;
+area.append(h);
+const buttons=document.createElement("div");
+buttons.className="ch";
+questions[step].a.forEach(value=>{
+const b=document.createElement("button");
+b.type="button";
+b.textContent=step===3?value+" gün":value;
+b.onclick=()=>{answers.push(value);renderWizard()};
+buttons.append(b);
+});
+area.append(buttons);
+}else{
+const count={"1-2":2,"3-4":4,"5-8":8,"9-16":16}[answers[1]];
+const resolution=2;
+const required=diskRecommendation(count,resolution,+answers[3]);
+const system=answers[2]==="Evet"?"kablolu":"Wi-Fi / uygun yerde 4G";
+const h=document.createElement("h3");
+h.textContent=answers[0]+" için önerimiz";
+const p=document.createElement("p");
+p.textContent=count+" kameralı, "+system+" sistem. "+answers[3]+" günlük kayıt hedefi için yaklaşık "+(required?required+" TB":"yüksek kapasiteli disk sistemi")+" önerilir. Hesap 2 MP H.265 varsayımıyla yapılmıştır.";
+const b=document.createElement("button");
+b.className="btn";
+b.type="button";
+b.textContent="Bu sistemi teklif listeme ekle";
+b.onclick=()=>{
+addCart(answers[0]+" · "+count+" kameralı "+system+" sistem · "+answers[3]+" gün kayıt · "+(required||"özel")+" TB disk");
+$("place").value=answers[0];
+$("quoteDialog").showModal();
+};
+const back=document.createElement("button");
+back.type="button";
+back.textContent="Baştan başla";
+back.onclick=()=>{answers=[];renderWizard()};
+area.append(h,p,b,back);
+}
+if(step>0&&step<4){
+const back=document.createElement("button");
+back.type="button";
+back.textContent="Geri";
+back.style.marginLeft="8px";
+back.onclick=()=>{answers.pop();renderWizard()};
+area.append(back);
+}
+}
+renderWizard();
+
+/* TEKLİF PENCERESİ */
+$("openQuote").onclick=()=>$("quoteDialog").showModal();
+$("closeQuote").onclick=()=>$("quoteDialog").close();
+$("quoteDialog").addEventListener("click",e=>{
+if(e.target===$("quoteDialog"))$("quoteDialog").close();
+});
+$("quoteForm").addEventListener("submit",e=>{
+e.preventDefault();
+if(!cart.length){
+$("formMessage").textContent="Lütfen önce teklif listenize ürün ekleyin.";
+return;
+}
+if(!WHATSAPP||WHATSAPP.length<10){
+$("formMessage").textContent="WhatsApp numarası henüz ayarlanmamış.";
+return;
+}
+const v=id=>$(id).value.trim();
+const items=cart.map(x=>x.name+" x"+x.qty).join("\n");
+const message=
+"Merhaba, Milgöz Güvenlik Sistemleri üzerinden teklif istiyorum.\n\n"+
+"Ürünler:\n"+items+"\n\n"+
+"Ad Soyad: "+v("customerName")+"\n"+
+"Telefon: "+v("customerPhone")+"\n"+
+"Semt: "+v("district")+"\n"+
+"Uygulama alanı: "+v("place")+"\n"+
+"Montaj tercihi: "+v("installation")+"\n"+
+"Not: "+v("customerNote");
+window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message),"_blank");
+$("formMessage").textContent="WhatsApp açılıyor. Mesajı kontrol edip gönderebilirsiniz.";
+});
+
+/* MENÜ */
+const side=document.querySelector(".side");
+$("mb").onclick=()=>side.classList.toggle("open");
+$("cb").onclick=()=>document.body.classList.toggle("mini");
+side.querySelectorAll("a").forEach(a=>a.onclick=()=>side.classList.remove("open"));
+
+/* BAŞLANGIÇ */
+renderProducts();
+renderCart();
+  :root[data-theme="dark"]{
+  --bg:#04201f;
+  --card:#0a302f;
+  --fg:#eaf7f2;
+  --mut:#9fbdb6;
+  --line:#1b4a47;
+  --deep:#021514;
+  color-scheme:dark
+}
+</script>
+</body>
+</html>
