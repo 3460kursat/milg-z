@@ -1,0 +1,83 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Milgöz Panel</title>
+<style>
+:root{--bg:#eef5f1;--card:#fff;--fg:#082b2a;--line:#d3e3dc;--deep:#063b3a;--lime:#c6f24e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,sans-serif}
+header{background:var(--deep);color:#fff;padding:12px}main{max-width:760px;margin:auto;padding:12px}
+nav{display:flex;gap:6px;overflow-x:auto}button{font:inherit;padding:9px 14px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
+button.on,.ana{background:var(--lime);border-color:var(--lime)}
+input,select,textarea{font:inherit;width:100%;padding:9px;border:1px solid var(--line);border-radius:6px}label{display:block;margin:8px 0}
+article{background:var(--card);border-bottom:1px solid var(--line);padding:10px;white-space:pre-line;overflow-wrap:anywhere}
+article img{display:block;max-width:240px}canvas{width:100%;height:160px;background:#fff;border:2px dashed var(--line);touch-action:none}
+[hidden]{display:none}
+</style></head><body>
+<header><b>Milgöz Panel</b> <button id="cikis" hidden>Çıkış yap</button></header>
+<main>
+<form id="giris"><label>E-posta<input id="mail" type="email" required></label><label>Şifre<input id="sifre" type="password" required></label><button class="ana">Giriş yap</button></form>
+<div id="panel" hidden><nav id="nav"></nav><p><button id="yeni">Yeni kayıt</button></p><form id="form" hidden></form><div id="liste"></div></div>
+<p id="mesaj" role="status"></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/00-db-ayar.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),db=supabase.createClient(DB_URL,DB_KEY);
+// alan: [sütun, etiket, tür]
+const T={
+teklifler:{ad:"Teklifler",a:[["ad","Ad"],["telefon","Telefon"],["semt","Semt"],["alan","Alan"],["montaj","Montaj"],["urunler","Ürünler","textarea"],["notu","Not","textarea"],["durum","Durum",["yeni","arandı","teklif verildi","kapandı"]]]},
+firmalar:{ad:"Firmalar",a:[["unvan","Ünvan"],["yetkili","Yetkili"],["telefon","Telefon"],["adres","Adres","textarea"]]},
+cihazlar:{ad:"Cihazlar",a:[["firma_id","Firma","firma"],["tur","Tür",["kamera","kayıt cihazı","disk","ağ","alarm","diğer"]],["model","Model"],["seri_no","Seri no"],["konum","Konum"],["kurulum_tarihi","Kurulum tarihi","date"]]},
+ziyaretler:{ad:"Ziyaretler",a:[["firma_id","Firma","firma"],["tarih","Tarih","date"],["teknisyen","Teknisyen"],["yapilan","Yapılan işler","textarea"],["sonraki_tarih","Sonraki ziyaret","date"],["imzalayan","İmzalayan"],["imza","İmza","imza"]]},
+products:{ad:"Ürünler",a:[["id","Kod"],["brand","Marka"],["category","Kategori (camera, recorder, disk…)"],["name","Ad"],["model","Model"],["spec","Özellikler","textarea"],["image","Görsel adresi"],["price","Fiyat","number"],["aktif","Sitede göster",["true","false"]]]}
+};
+let tab="teklifler",firmalar=[],duzenlenen=null,cizildi=false;
+const el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
+const hata=e=>{$("mesaj").textContent=e?"İşlem yapılamadı: "+e.message:""};
+
+async function yukle(){
+ $("form").hidden=true;$("yeni").hidden=tab==="teklifler";
+ [...$("nav").children].forEach(b=>b.className=b.dataset.t===tab?"on":"");
+ const f=await db.from("firmalar").select("id,unvan").order("unvan");firmalar=f.data||[];
+ const {data,error}=await db.from(tab).select("*").order("id",{ascending:false}).limit(200);hata(error);
+ $("liste").replaceChildren(...(data||[]).map(r=>{
+  const k=el("article");
+  k.append(el("div",T[tab].a.filter(a=>a[2]!=="imza"&&r[a[0]]!=null&&r[a[0]]!=="").map(a=>a[1]+": "+(a[2]==="firma"?firmalar.find(x=>x.id===r[a[0]])?.unvan:r[a[0]])).join("\n")));
+  if(r.imza?.startsWith("data:image/")){const i=el("img");i.src=r.imza;i.alt="İmza";k.append(i)}
+  // imzalı ziyaret değiştirilmez
+  if(!r.imza){const b=el("button","Düzenle");b.onclick=()=>ac(r);k.append(b)}
+  return k}));
+ if(!data?.length&&!error)$("liste").textContent="Henüz kayıt yok.";
+}
+
+function ac(r){
+ duzenlenen=r;cizildi=false;const F=$("form");F.replaceChildren();F.hidden=false;
+ for(const [ad,etiket,tur] of T[tab].a){
+  const l=el("label",etiket);let i;
+  if(tur==="imza"){i=el("canvas");i.width=600;i.height=320}
+  else if(tur==="firma"||Array.isArray(tur)){i=el("select");(tur==="firma"?firmalar.map(f=>[f.id,f.unvan]):tur.map(x=>[x,x])).forEach(([v,x])=>i.add(new Option(x,v)))}
+  else{i=el(tur==="textarea"?"textarea":"input");if(tur&&tur!=="textarea")i.type=tur;if(tur==="number")i.step="any"}
+  i.name=ad;if(r?.[ad]!=null&&tur!=="imza")i.value=r[ad];
+  if(["ad","unvan","yapilan","id","brand","category","name","firma_id"].includes(ad))i.required=true;
+  l.append(i);F.append(l);if(tur==="imza")imzaAlani(i);
+ }
+ const b=el("button","Kaydet");b.className="ana";F.append(b);F.scrollIntoView();
+}
+function imzaAlani(c){
+ const x=c.getContext("2d");x.lineWidth=3;x.lineCap="round";
+ const p=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+ c.onpointerdown=e=>{e.preventDefault();c.setPointerCapture(e.pointerId);x.beginPath();x.moveTo(...p(e))};
+ c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId)){x.lineTo(...p(e));x.stroke();cizildi=true}};
+}
+$("form").onsubmit=async e=>{
+ e.preventDefault();const o={};
+ for(const [ad,,tur] of T[tab].a){const i=e.target.elements[ad]||e.target.querySelector("canvas");
+  if(tur==="imza"){if(cizildi)o.imza=i.toDataURL("image/png")}else o[ad]=i.value===""?null:i.value}
+ const q=duzenlenen?db.from(tab).update(o).eq("id",duzenlenen.id):db.from(tab).insert(o);
+ const {error}=await q;hata(error);if(!error)yukle();
+};
+for(const t in T){const b=el("button",T[t].ad);b.dataset.t=t;b.onclick=()=>{tab=t;yukle()};$("nav").append(b)}
+$("yeni").onclick=()=>ac(null);
+function goster(s){$("giris").hidden=!!s;$("panel").hidden=$("cikis").hidden=!s;if(s)yukle();else $("liste").replaceChildren()}
+$("giris").onsubmit=async e=>{e.preventDefault();const {data,error}=await db.auth.signInWithPassword({email:$("mail").value,password:$("sifre").value});hata(error);if(!error)goster(data.session)};
+$("cikis").onclick=async()=>{await db.auth.signOut();goster(null)};
+db.auth.getSession().then(({data})=>goster(data.session));
+</script></body></html>
