@@ -236,7 +236,7 @@ returns trigger
 language plpgsql
 security definer
 set search_path = public, auth, pg_temp
-as $$
+as $audit$
 declare
   old_json jsonb;
   new_json jsonb;
@@ -250,16 +250,17 @@ begin
   if tg_op = 'DELETE' then return old; end if;
   return new;
 end;
-$;
+$audit$;
 
-do $
+do $loop$
 declare t text;
 begin
   foreach t in array array['firmalar','cihazlar','ziyaretler','teklifler','products'] loop
     execute format('drop trigger if exists trg_audit_%I on public.%I',t,t);
     execute format('create trigger trg_audit_%I after insert or update or delete on public.%I for each row execute function public.write_audit_log()',t,t);
   end loop;
-end $$;
+end;
+$loop$;
 
 create or replace function public.touch_updated_at()
 returns trigger language plpgsql as $$
