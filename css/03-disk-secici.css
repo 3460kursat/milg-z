@@ -1,0 +1,25 @@
+/* HARD DISK PICKER REDESIGN */
+#set #centralDiskControls{margin-top:22px;padding:20px;border:1px solid #e2eaf0;border-radius:18px;background:linear-gradient(145deg,#fbfdff,#f1f6f9);grid-column:1/-1}
+#set #centralDiskControls>h3{padding:0;border:0;margin:0 0 5px;font-size:1.12rem;color:#18384d}
+#set #centralDiskControls>p{font-size:.78rem;line-height:1.5;margin-bottom:16px;color:#718494}
+#set #centralDiskControls>label{display:inline-block;width:calc(50% - 8px);vertical-align:top;margin:0 10px 14px 0}
+#set #centralDiskControls>label:nth-of-type(2){margin-right:0}
+#set .disk-options-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+#set .disk-option{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;min-height:142px;padding:13px;border:1px solid #dce6ed;border-radius:15px;background:#fff;box-shadow:0 5px 15px #17364b08;transition:border-color .18s,box-shadow .18s,transform .18s}
+#set .disk-option:before{content:"▤";display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#edf3f7;color:#36566b;font-size:1.05rem}
+#set .disk-option strong{font-size:.82rem;color:#28465a;line-height:1.35}
+#set .disk-option .days{font-size:1.18rem;font-weight:800;letter-spacing:-.03em;color:#102f43;line-height:1.1}
+#set .disk-option .days:after{content:"tahmini kayıt";display:block;margin-top:4px;font-size:.62rem;font-weight:600;letter-spacing:0;color:#8495a2}
+#set .disk-option button{width:100%;margin-top:auto;padding:8px 7px;border:1px solid #dce5eb;border-radius:9px;background:#f5f8fa;color:#365166;font-size:.7rem;line-height:1.2}
+#set .disk-option.recommended{border:1.5px solid #9bc83b;background:linear-gradient(145deg,#fbfff2,#fff);box-shadow:0 8px 20px #9bc83b20}
+#set .disk-option.recommended:before{background:#e9f7c9;color:#476a0d}
+#set .disk-option.recommended strong:after{content:"ÖNERİLEN";display:inline-block;margin-left:5px;padding:3px 5px;border-radius:5px;background:#e8f5ca;color:#4c6b16;font-size:.52rem;letter-spacing:.04em;vertical-align:1px}
+#set .disk-option.selected{border:2px solid #173e54;background:#f1f8fb;box-shadow:0 0 0 3px #173e5410}
+#set .disk-option.selected button{background:#173e54;border-color:#173e54;color:#fff}
+@media(max-width:900px){#set .disk-options-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){#set .summary-panel{position:static;max-height:none;overflow:visible}#set #centralDiskControls{padding:14px}#set .disk-options-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){#set .disk-options-grid{grid-template-columns:1fr}#set #centralDiskControls>label{display:block;width:100%;margin-right:0}}
+
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+

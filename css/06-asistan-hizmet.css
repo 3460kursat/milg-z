@@ -1,0 +1,58 @@
+/* Smart assistant richer experience */
+#asistan{padding:clamp(24px,4vw,46px);border-radius:28px}
+#asistan .wiz{background:#f8fbfd;border:1px solid #dce7ee;color:#10263b}
+#asistan .wiz-intro{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-bottom:18px}
+#asistan .wiz-intro-card{border:1px solid #d8e5ed;background:linear-gradient(145deg,#ffffff,#edf4f8);border-radius:16px;padding:16px;color:#17344a;box-shadow:0 8px 22px #0b2d4310}
+#asistan .wiz-intro-card b{display:block;color:#557b0b;font-size:.78rem;letter-spacing:.1em;margin-bottom:7px}#asistan .wiz-intro-card span{display:block;color:#425b70;line-height:1.55;font-size:.9rem}
+#asistan .wiz .ch button{min-height:84px;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:14px 16px}
+#asistan .wiz .ch button .option-title{font-weight:800;font-size:.98rem}
+#asistan .wiz .ch button .option-desc{font-size:.76rem;opacity:.75;font-weight:500}
+#asistan .wiz-result{grid-template-columns:repeat(2,minmax(0,1fr))}
+#asistan .wiz-result-card{background:#fff}
+#asistan .wiz-result-card.wide{grid-column:1/-1}
+#asistan .wiz-result-card ul{margin:8px 0 0;padding-left:19px;color:#506579}
+#asistan .wiz-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+#asistan .wiz-step{color:#607286}
+@media(max-width:650px){#asistan .wiz-intro{grid-template-columns:1fr}#asistan .wiz-result{grid-template-columns:1fr}#asistan .wiz-result-card.wide{grid-column:auto}}
+/* Builder SD / recording selector */
+#builder .field-hint{font-size:.75rem;color:#708396;font-weight:500;margin-top:5px}
+#builder .inline-check{display:flex;align-items:center;gap:8px;font-weight:600}
+#builder .inline-check input{width:auto;margin:0}
+/* Professional services section */
+.services-intro{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:22px}
+.services-intro p{max-width:520px;margin:0}
+.services-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.service-card{position:relative;overflow:hidden;min-height:218px;padding:23px;background:linear-gradient(150deg,#fff,#f2f6f9);border:1px solid #dce5ed;border-radius:20px;box-shadow:var(--shadow)}
+.service-card:after{content:"";position:absolute;width:110px;height:110px;border:1px solid #d7e5ec;border-radius:50%;right:-42px;bottom:-48px;box-shadow:0 0 0 15px #eaf1f522,0 0 0 30px #eaf1f522}
+.service-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#102f43;color:#d7ff57;font-size:1.35rem;margin-bottom:18px}
+.service-card h3{font-size:1.05rem;color:#102f43;margin-bottom:8px}.service-card p{font-size:.9rem;max-width:340px;margin:0}.service-kicker{font-size:.68rem;font-weight:800;letter-spacing:.13em;color:#8294a3;margin-bottom:6px}
+.services-bottom{margin-top:18px;padding:22px 24px;border-radius:18px;background:#102f43;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:18px}.services-bottom p{color:#c1d0da;margin:4px 0 0}.services-bottom a{display:inline-flex;white-space:nowrap;background:#d7ff57;color:#102f43;text-decoration:none;padding:12px 17px;border-radius:12px;font-weight:800}
+@media(max-width:850px){.services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.services-intro{display:block}}
+@media(max-width:560px){.services-grid{grid-template-columns:1fr}.service-card{min-height:0}.services-bottom{align-items:flex-start;flex-direction:column}}
+/* ÜRÜN KATALOG GÖRSEL DÜZELTMESİ */
+#products .product-photo{
+    min-width:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+}
+
+#products .product-photo img{
+    display:block;
+    max-width:100%;
+    max-height:100%;
+    object-fit:contain;
+}
+
+#products .product-info{
+    min-width:0;
+    overflow:hidden;
+}
+
+#products .product h3,
+#products .product .spec,
+#products .product .model-chip{
+    overflow-wrap:anywhere;
+}
+

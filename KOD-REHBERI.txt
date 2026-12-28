@@ -1,0 +1,12 @@
+NEREYİ DEĞİŞTİRİRİM?
+Yazılar, menü, bölümler, hazır paketler, formlar : index.html
+Ürün listesi ve ürün fotoğrafı yolu : js/02-urunler.js
+WhatsApp numarası : js/01-ayarlar.js
+Set oluşturucu : js/05-set-olusturucu.js
+Kayıt hesabı : js/06-paket-ve-hesap.js
+Akıllı asistan soruları : js/07-asistan.js
+Görünüm : css klasörü (dosya adındaki bölüme göre)
+
+KENDİ FOTOĞRAFINIZ: fotoğrafı img klasörüne koyun, image:"..." kısmına img/dosya-adi.jpg yazın.
+DİKKAT: css ve js dosyalarının index.html içindeki sırasını değiştirmeyin.
+Aynı kural birden fazla css dosyasındaysa sonraki dosya geçerli olur.
