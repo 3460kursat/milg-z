@@ -181,7 +181,7 @@ begin
   if tg_op = 'DELETE' and coalesce(old.imza,'') <> '' then
     raise exception 'İmzalanmış servis formu silinemez.';
   end if;
-  if tg_op = 'INSERT' and coalesce(new.imza,'') = '' then
+  if tg_op = 'INSERT' and new.durum = 'tamamlandi' and coalesce(new.imza,'') = '' then
     raise exception 'Servis formunu tamamlamak için müşteri imzası gereklidir.';
   end if;
   return case when tg_op='DELETE' then old else new end;
