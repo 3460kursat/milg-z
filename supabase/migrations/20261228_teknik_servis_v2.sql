@@ -2,26 +2,33 @@
 -- Idempotent / additive migration. Existing rows and tables are preserved.
 begin;
 
--- 1) Existing BIGINT primary keys currently have no defaults.
-create sequence if not exists public.firmalar_id_seq;
-create sequence if not exists public.cihazlar_id_seq;
-create sequence if not exists public.ziyaretler_id_seq;
-create sequence if not exists public.teklifler_id_seq;
+-- 1) Preserve existing IDENTITY/SERIAL definitions; add sequences only where truly missing.
+do $$
+declare
+  t text;
+  is_identity boolean;
+  has_default boolean;
+  seq_name text;
+  max_id bigint;
+begin
+  foreach t in array array['firmalar','cihazlar','ziyaretler','teklifler'] loop
+    select (a.attidentity <> ''), (d.adbin is not null)
+      into is_identity, has_default
+    from pg_attribute a
+    left join pg_attrdef d on d.adrelid = a.attrelid and d.adnum = a.attnum
+    where a.attrelid = format('public.%I',t)::regclass
+      and a.attname = 'id' and not a.attisdropped;
 
-alter table public.firmalar alter column id set default nextval('public.firmalar_id_seq');
-alter table public.cihazlar alter column id set default nextval('public.cihazlar_id_seq');
-alter table public.ziyaretler alter column id set default nextval('public.ziyaretler_id_seq');
-alter table public.teklifler alter column id set default nextval('public.teklifler_id_seq');
-
-select setval('public.firmalar_id_seq', greatest(coalesce((select max(id) from public.firmalar),0)+1,1), false);
-select setval('public.cihazlar_id_seq', greatest(coalesce((select max(id) from public.cihazlar),0)+1,1), false);
-select setval('public.ziyaretler_id_seq', greatest(coalesce((select max(id) from public.ziyaretler),0)+1,1), false);
-select setval('public.teklifler_id_seq', greatest(coalesce((select max(id) from public.teklifler),0)+1,1), false);
-
-alter sequence public.firmalar_id_seq owned by public.firmalar.id;
-alter sequence public.cihazlar_id_seq owned by public.cihazlar.id;
-alter sequence public.ziyaretler_id_seq owned by public.ziyaretler.id;
-alter sequence public.teklifler_id_seq owned by public.teklifler.id;
+    if not is_identity and not has_default then
+      seq_name := t || '_id_seq';
+      execute format('create sequence if not exists public.%I',seq_name);
+      execute format('select coalesce(max(id),0) from public.%I',t) into max_id;
+      execute format('select setval(%L, %s, false)', 'public.'||seq_name, greatest(max_id+1,1));
+      execute format('alter table public.%I alter column id set default nextval(%L)',t,'public.'||seq_name);
+      execute format('alter sequence public.%I owned by public.%I.id',seq_name,t);
+    end if;
+  end loop;
+end $$;
 
 -- 2) Additive service-management fields. Legacy rows remain valid.
 alter table public.firmalar
