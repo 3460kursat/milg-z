@@ -250,8 +250,7 @@ begin
   if tg_op = 'DELETE' then return old; end if;
   return new;
 end;
-$;
-do $
+$$;do $$
 declare t text;
 begin
   foreach t in array array['firmalar','cihazlar','ziyaretler','teklifler','products'] loop
