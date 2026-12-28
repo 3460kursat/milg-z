@@ -251,7 +251,6 @@ begin
   return new;
 end;
 $;
-
 do $
 declare t text;
 begin
