@@ -181,10 +181,21 @@ begin
   if tg_op = 'DELETE' and coalesce(old.imza,'') <> '' then
     raise exception 'İmzalanmış servis formu silinemez.';
   end if;
-  if tg_op = 'INSERT' and new.durum = 'tamamlandi' and coalesce(new.imza,'') = '' then
-    raise exception 'Servis formunu tamamlamak için müşteri imzası gereklidir.';
+  if tg_op <> 'DELETE' and new.cihaz_id is not null and not exists (
+    select 1 from public.cihazlar c where c.id = new.cihaz_id and c.firma_id = new.firma_id
+  ) then
+    raise exception 'Seçilen cihaz bu firmaya ait değil.';
   end if;
-  return case when tg_op='DELETE' then old else new end;
+  if tg_op = 'INSERT' and new.durum = 'tamamlandi'
+     and (coalesce(new.imza,'') = '' or coalesce(new.teknisyen_imza,'') = '') then
+    raise exception 'Tamamlanan servis formunda müşteri ve teknisyen imzaları zorunludur.';
+  end if;
+  if tg_op = 'UPDATE' and new.durum = 'tamamlandi'
+     and (coalesce(new.imza,'') = '' or coalesce(new.teknisyen_imza,'') = '') then
+    raise exception 'Tamamlanan servis formunda müşteri ve teknisyen imzaları zorunludur.';
+  end if;
+  if tg_op = 'DELETE' then return old; end if;
+  return new;
 end;
 $$;
 
@@ -226,11 +237,12 @@ begin
   row_id := coalesce(new_json->>'id', old_json->>'id', new_json->>'user_id', old_json->>'user_id');
   insert into public.audit_log(actor_id,table_name,record_id,action,old_data,new_data)
   values(auth.uid(),tg_table_name,row_id,tg_op,old_json,new_json);
-  return case when tg_op='DELETE' then old else new end;
+  if tg_op = 'DELETE' then return old; end if;
+  return new;
 end;
-$$;
+$;
 
-do $$
+do $
 declare t text;
 begin
   foreach t in array array['firmalar','cihazlar','ziyaretler','teklifler','products'] loop
