@@ -175,26 +175,29 @@ security definer
 set search_path = public, pg_temp
 as $$
 begin
+  if tg_op = 'DELETE' then
+    if coalesce(old.imza,'') <> '' then
+      raise exception 'İmzalanmış servis formu silinemez.';
+    end if;
+    return old;
+  end if;
+
   if tg_op = 'UPDATE' and coalesce(old.imza,'') <> '' then
     raise exception 'İmzalanmış servis formu kilitlidir. Yeni bir düzeltme ziyareti oluşturun.';
   end if;
-  if tg_op = 'DELETE' and coalesce(old.imza,'') <> '' then
-    raise exception 'İmzalanmış servis formu silinemez.';
-  end if;
-  if tg_op <> 'DELETE' and new.cihaz_id is not null and not exists (
-    select 1 from public.cihazlar c where c.id = new.cihaz_id and c.firma_id = new.firma_id
+
+  if new.cihaz_id is not null and not exists (
+    select 1 from public.cihazlar c
+    where c.id = new.cihaz_id and c.firma_id = new.firma_id
   ) then
     raise exception 'Seçilen cihaz bu firmaya ait değil.';
   end if;
-  if tg_op = 'INSERT' and new.durum = 'tamamlandi'
+
+  if new.durum = 'tamamlandi'
      and (coalesce(new.imza,'') = '' or coalesce(new.teknisyen_imza,'') = '') then
     raise exception 'Tamamlanan servis formunda müşteri ve teknisyen imzaları zorunludur.';
   end if;
-  if tg_op = 'UPDATE' and new.durum = 'tamamlandi'
-     and (coalesce(new.imza,'') = '' or coalesce(new.teknisyen_imza,'') = '') then
-    raise exception 'Tamamlanan servis formunda müşteri ve teknisyen imzaları zorunludur.';
-  end if;
-  if tg_op = 'DELETE' then return old; end if;
+
   return new;
 end;
 $$;
