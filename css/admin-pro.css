@@ -195,3 +195,48 @@
 #app .directory-footer{display:flex;justify-content:space-between;align-items:center;padding:4px 2px;font-size:10px;color:#8995a4}
 @media(max-width:1050px){#app .directory-row{grid-template-columns:38px minmax(130px,1fr) minmax(130px,1fr) auto}#app .directory-meta{display:none}}
 @media(max-width:720px){#app .directory-toolbar{align-items:stretch;flex-direction:column}#app .directory-search{max-width:none}#app .directory-summary{white-space:normal;flex-wrap:wrap}#app .directory-row{grid-template-columns:38px minmax(0,1fr) auto;gap:9px;padding:12px}#app .directory-primary{grid-column:2;grid-row:1}#app .directory-contact{grid-column:2;grid-row:2}#app .directory-meta{display:grid;grid-column:2;grid-row:3}#app .directory-actions{grid-column:3;grid-row:1/4;flex-direction:column;align-items:stretch}#app .directory-actions .btn:not(.icon-action){font-size:0;width:35px;height:35px;padding:0;display:grid;place-items:center}#app .directory-actions .btn:not(.icon-action) i{font-size:12px}#app .directory-intro{padding:16px}#app .directory-intro h2{font-size:17px}}
+
+
+/* Firma ve cihaz düzenleme ekranları */
+#app .record-editor{display:grid;gap:18px;min-width:0}
+#app .record-editor-heading{display:grid;gap:17px}
+#app .editor-back{width:max-content;display:inline-flex;align-items:center;gap:8px;padding:8px 11px;color:#607187}
+#app .record-editor-title{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#app .editor-eyebrow{display:block;margin-bottom:9px;color:#93a0ae;font-size:9px;font-weight:800;letter-spacing:1.5px}
+#app .editor-title-line{display:flex;align-items:center;gap:13px}
+#app .editor-title-icon{width:46px;height:46px;display:grid;place-items:center;flex:0 0 46px;border-radius:13px;background:#edf3f7;color:#3f5e7d;font-size:17px}
+#app .record-editor-title h2{margin:0;color:#1d3047;font:800 22px Manrope,sans-serif;letter-spacing:-.65px}
+#app .record-editor-title p{margin:5px 0 0;color:#8794a3;font-size:11px}
+#app .editor-record-id{padding:7px 10px;border:1px solid #e7edf2;border-radius:7px;background:#fff;color:#8290a0;font-size:9px;font-weight:800;letter-spacing:.7px;white-space:nowrap}
+#app .record-editor-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}
+#app .record-editor-main{display:grid;gap:14px;min-width:0}
+#app .record-editor-panel{padding:0;overflow:hidden}
+#app .editor-panel-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 21px;border-bottom:1px solid #edf0f4;background:#fcfdfe}
+#app .editor-panel-heading h3{margin:0;color:#2b4057;font:750 13px Manrope,sans-serif}
+#app .editor-panel-heading h3 i{margin-right:7px;color:#8295a9}
+#app .editor-panel-heading p{margin:5px 0 0;color:#96a1ae;font-size:10px}
+#app .editor-required{color:#9aa5b1;font-size:9px;white-space:nowrap}
+#app .record-editor-form{padding:21px}
+#app .record-editor-form .grid{gap:17px 15px}
+#app .record-editor-form .field{display:grid;align-content:start;gap:6px}
+#app .record-editor-form label{margin:0;color:#53657a;font-size:10px;font-weight:750}
+#app .record-editor-form input,#app .record-editor-form select,#app .record-editor-form textarea{min-height:41px;border-color:#e0e7ee;border-radius:8px;background:#fff;font-size:11px}
+#app .record-editor-form textarea{min-height:105px}
+#app .record-editor-form input:focus,#app .record-editor-form select:focus,#app .record-editor-form textarea:focus{border-color:#9aafc3;box-shadow:0 0 0 3px #718da516}
+#app .editor-formfoot{display:flex;justify-content:space-between;align-items:center;gap:9px;margin-top:22px;padding-top:16px}
+#app .editor-formfoot #save{display:inline-flex;align-items:center;gap:8px;padding:10px 16px}
+#app .editor-formfoot #print{display:inline-flex;align-items:center;gap:8px}
+#app .record-editor-aside{position:sticky;top:20px;min-width:0}
+#app .editor-aside-card{padding:19px;border:1px solid #e7edf2;border-radius:12px;background:linear-gradient(160deg,#fff,#f9fbfc)}
+#app .editor-aside-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:10px;background:#eff4e6;color:#708a3e;font-size:14px}
+#app .editor-aside-card h3{margin:14px 0 6px;color:#2a4057;font:750 13px Manrope,sans-serif}
+#app .editor-aside-card>p{margin:0;color:#8794a2;font-size:10px;line-height:1.7}
+#app .editor-aside-note{display:flex;align-items:flex-start;gap:8px;margin-top:16px;padding:11px;border:1px solid #e9eef2;border-radius:8px;background:#fff;color:#82909f;font-size:9px;line-height:1.6}
+#app .editor-aside-note i{margin-top:2px;color:#8da0b2}
+#app .editor-aside-meta{display:grid;gap:5px;margin-top:14px;padding-top:13px;border-top:1px solid #e9eef2}
+#app .editor-aside-meta span{margin-top:5px;color:#98a3af;font-size:9px}
+#app .editor-aside-meta b{color:#435970;font-size:11px}
+#app .record-editor .firm-overview{margin:0}
+@media(max-width:1050px){#app .record-editor-layout{grid-template-columns:minmax(0,1fr) 220px}}
+@media(max-width:760px){#app .record-editor-layout{grid-template-columns:1fr}#app .record-editor-aside{position:static}#app .editor-aside-card{padding:15px}}
+@media(max-width:560px){#app .record-editor-title{align-items:flex-start;flex-direction:column}#app .record-editor-title h2{font-size:19px}#app .editor-record-id{align-self:flex-start}#app .editor-panel-heading{align-items:flex-start;flex-direction:column;padding:15px}#app .record-editor-form{padding:15px}#app .record-editor-form .grid{grid-template-columns:1fr}#app .editor-formfoot{align-items:stretch;flex-direction:column-reverse}#app .editor-formfoot button{justify-content:center;width:100%}}
