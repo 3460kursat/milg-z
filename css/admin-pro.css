@@ -1,0 +1,71 @@
+/* MILGOZ Admin SaaS UI — isolated from the customer website */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+:root{--admin-navy:#101d32;--admin-lime:#d8f36a;--admin-bg:#f4f6fa;--admin-line:#e8edf3;--admin-muted:#8190a5;--admin-shadow:0 12px 35px rgba(23,39,64,.055)}
+body{background:var(--admin-bg);color:#17243a;font:14px/1.5 'DM Sans',sans-serif}
+#app .top{background:var(--admin-navy);padding:15px 28px;min-height:72px;box-shadow:0 5px 22px #101d3218}
+#app .brand{font:800 19px Manrope;letter-spacing:-.5px}
+#app .brand i{display:inline-grid;place-items:center;width:36px;height:36px;padding:0;border-radius:11px;background:var(--admin-lime);color:var(--admin-navy);font-style:normal;margin-right:10px}
+#app .top .muted{color:#aab8c9!important;font-size:12px}
+#app .top .btn{background:#ffffff12;border:1px solid #ffffff25;color:white}
+#app .wrap{max-width:1600px;padding:26px 30px;grid-template-columns:238px minmax(0,1fr);gap:22px}
+#app aside{padding:14px 12px;border:1px solid var(--admin-line);border-radius:14px;box-shadow:var(--admin-shadow);position:sticky;top:18px}
+#app nav{gap:4px}
+#app nav button{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:9px;color:#68778d;font-size:13px;transition:background .18s,color .18s}
+#app nav button:before{content:'\f105';font-family:'Font Awesome 6 Free';font-weight:900;width:17px;color:#9aa7b7}
+#app nav button[data-p=dashboard]:before{content:'\f00a'}
+#app nav button[data-p=firmalar]:before{content:'\f1ad'}
+#app nav button[data-p=cihazlar]:before{content:'\f03d'}
+#app nav button[data-p=ziyaretler]:before{content:'\f0ad'}
+#app nav button[data-p=teklifler]:before{content:'\f15c'}
+#app nav button[data-p=products]:before{content:'\f1b3'}
+#app nav button[data-p=admin_roles]:before{content:'\f505'}
+#app nav button:hover{background:#f4f6fa;color:#17243a}
+#app nav button.active{background:#eaf3c9;color:#26351a;box-shadow:none;font-weight:750}
+#app nav button.active:before{color:#526b21}
+#app main{min-width:0}
+#app .head{margin-bottom:20px;align-items:center}
+#app .head h1{font:800 25px Manrope;letter-spacing:-.7px;color:#17243a}
+#app .head .status{font-size:10px;letter-spacing:1.5px;font-weight:800;color:#94a0b0}
+#app .head .muted{font-size:12px}
+#app .btn{border-radius:9px;padding:9px 13px;font-size:12px;transition:all .18s}
+#app .btn:hover{transform:translateY(-1px)}
+#app .btn.primary{background:var(--admin-navy);border-color:var(--admin-navy);color:white;box-shadow:0 5px 12px #15243a16}
+#app .btn.primary:hover{background:#263c5a}
+#app .card,#app .stats .card{background:white;border:1px solid var(--admin-line);border-radius:13px;box-shadow:var(--admin-shadow);overflow:hidden}
+#app .stats{gap:14px;margin-bottom:17px}
+#app .stat{padding:17px 18px}
+#app .stat .muted{font-size:11px;font-weight:650}
+#app .stat b{font:800 27px Manrope;color:#17243a;margin-top:8px}
+#app .toolbar{padding:15px 17px;gap:12px}
+#app input,#app select,#app textarea{border:1px solid #dfe5ed;border-radius:9px;padding:10px 12px;background:#fff;outline:none;transition:border .18s,box-shadow .18s}
+#app input:focus,#app select:focus,#app textarea:focus{border-color:#8da4cb;box-shadow:0 0 0 3px #5b7fc018}
+#app .toolbar input{max-width:440px;background:#f9fafc}
+#app .data{min-width:680px}
+#app .data th{background:#fafbfd;color:#8996a7;font-size:10px;letter-spacing:.8px;padding:13px 15px}
+#app .data td{padding:13px 15px;border-top:1px solid #eff2f6;font-size:12px;color:#56657a}
+#app .data tr:hover td{background:#fbfcfe}
+#app .actions{gap:6px}
+#app .actions .btn{padding:6px 9px}
+#app .pager{padding:13px 17px;font-size:11px}
+#app .form{padding:22px}
+#app .form .head{margin-bottom:18px}
+#app .form .head h2{font:750 18px Manrope;margin:0 0 4px}
+#app .grid{gap:15px}
+#app label{font-size:11px;color:#53647b}
+#app .field{min-width:0}
+#app textarea{min-height:100px}
+#app .sign{background:#fafbfd;border:1px solid var(--admin-line);border-radius:10px}
+#app .sign canvas{background:white}
+#app .formfoot{padding-top:17px}
+#app .note{background:#fff7e9;border:1px solid #f3e3c8;color:#946c2c;border-radius:9px;padding:12px}
+#app .status{font-size:11px;color:var(--admin-muted)}
+#app .login{background:radial-gradient(circle at 18% 15%,#294563 0,#152941 38%,#0c192b 100%)}
+#app .login form{width:min(420px,100%);padding:34px;border:1px solid #ffffff45;border-radius:18px;box-shadow:0 25px 80px #0005}
+#app .login h2{font:800 24px Manrope;letter-spacing:-.7px;margin:28px 0 5px}
+#app .login .brand i{background:var(--admin-lime)}
+#app .login button{background:var(--admin-navy);color:white}
+#app .toast{background:#17263c;box-shadow:0 12px 35px #17263c30}
+#app .danger{color:#bd4450}
+@media(max-width:900px){#app .wrap{grid-template-columns:1fr;padding:17px}#app aside{position:static;overflow-x:auto}#app nav{display:flex;min-width:max-content}#app nav button{white-space:nowrap}#app nav button:before{display:none}}
+@media(max-width:560px){#app .top{padding:12px 15px;gap:10px;align-items:flex-start;flex-wrap:wrap}#app .top>div:last-child{display:flex;align-items:center;gap:7px;flex-wrap:wrap}#app .wrap{padding:12px;gap:13px}#app .head{align-items:flex-start;flex-direction:column}#app .head h1{font-size:22px}#app .stats{gap:8px}#app .stat{padding:12px}#app .stat b{font-size:22px}#app .grid,#app .signs{grid-template-columns:1fr}#app .form{padding:14px}#app .formfoot{flex-wrap:wrap}}
+@media print{#app .top,#app aside,#app .head button{display:none!important}#app .wrap{display:block;padding:0}#app .card{box-shadow:none}}
