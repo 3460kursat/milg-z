@@ -334,3 +334,25 @@
 #app .visit-card-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
 #app .visit-card-actions .btn{padding:8px 10px;font-size:10px;white-space:nowrap}
 @media(max-width:650px){#app .visit-card{align-items:flex-start;flex-direction:column;padding:13px;gap:10px}#app .visit-card-actions{width:100%}#app .visit-card-actions .btn:first-child{flex:1}#app .visit-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px}#app .visit-filters button{white-space:nowrap}}
+
+
+/* Servis formu: ürün seçici */
+.product-picker{border:1px solid var(--admin-line);border-radius:13px;background:#fbfcfd;padding:12px}
+.product-picker-search{position:relative;margin-bottom:10px}
+.product-picker-search>i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#8996a5;font-size:13px}
+.product-picker-search input{padding:10px 12px 10px 35px;border:1px solid #e1e7ee;border-radius:9px;background:#fff}
+.product-picker-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:300px;overflow:auto}
+.product-picker-item{display:flex;align-items:center;gap:10px;min-width:0;margin:0;padding:11px;border:1px solid #e5eaf0;border-radius:10px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
+.product-picker-item:has(input:checked){border-color:#b7d94d;background:#f8fce9}
+.product-picker-item input{position:absolute;opacity:0;width:1px;height:1px}
+.product-picker-check{width:20px;height:20px;flex:0 0 20px;display:grid;place-items:center;border:1px solid #cbd5df;border-radius:6px;color:transparent;font-size:11px}
+.product-picker-item input:checked+.product-picker-check{background:#d9f36a;border-color:#c7e34f;color:#1c2b3d}
+.product-picker-copy{display:grid;gap:3px;min-width:0}
+.product-picker-copy b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#25364a;font-size:12px}
+.product-picker-copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#8491a0;font-size:10px;font-weight:500}
+.product-picker-price{margin-left:auto;white-space:nowrap;color:#536579;font-size:11px}
+.product-picker-count{display:block;margin-top:10px;color:#718096}
+.product-picker-count b{color:#23364b}
+.product-picker-empty{padding:18px;text-align:center;color:#7d8b9b;font-size:12px}
+.product-picker-item[hidden]{display:none}
+@media(max-width:650px){.product-picker-list{grid-template-columns:1fr;max-height:260px}.product-picker-item{padding:10px}}
