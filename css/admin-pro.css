@@ -151,3 +151,47 @@
 #app .firm-mini-list span{font-size:9px;color:#929eac}
 #app .firm-detail-loading{padding:15px;margin-bottom:15px;border-radius:9px;background:#f6f8fa;color:#8a96a5;font-size:11px}
 @media(max-width:650px){#app .firm-history-grid{grid-template-columns:1fr}#app .firm-overview-head{align-items:flex-start;flex-wrap:wrap}#app .firm-contact{width:100%;padding-left:59px}#app .firm-metrics{gap:6px}#app .firm-metrics>div{padding:9px}#app .firm-metrics span{font-size:9px}}
+
+/* Firmalar ve cihazlar: sade envanter arayüzü */
+#app .directory-page{display:grid;gap:13px}
+#app .directory-intro{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 22px;background:#fff;border:1px solid #e8edf2;border-radius:13px}
+#app .directory-eyebrow{font-size:9px;font-weight:800;letter-spacing:1.35px;color:#9aa5b2}
+#app .directory-intro h2{margin:4px 0 3px;font:800 19px Manrope,sans-serif;letter-spacing:-.45px;color:#1c3047}
+#app .directory-intro p{margin:0;font-size:11px;color:#8995a4}
+#app .directory-total{display:grid;justify-items:end;gap:1px;flex:0 0 auto}
+#app .directory-total strong{font:800 25px Manrope;color:#1e344c}
+#app .directory-total span{font-size:10px;color:#8d99a8}
+#app .directory-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 15px;background:#fff;border:1px solid #e8edf2;border-radius:11px}
+#app .directory-search{position:relative;flex:1;max-width:470px}
+#app .directory-search>i{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:12px;color:#9aa6b4}
+#app .directory-search input{width:100%;padding:10px 12px 10px 36px;background:#f8fafc;border-color:#edf0f4;font-size:11px}
+#app .directory-summary{display:flex;align-items:center;gap:8px;font-size:10px;color:#8a96a5;white-space:nowrap}
+#app .directory-summary b{color:#334b64;font-weight:800}
+#app .directory-summary-dot{color:#c2cbd4}
+#app .directory-list{display:grid;gap:8px}
+#app .directory-row{display:grid;grid-template-columns:42px minmax(150px,1.15fr) minmax(150px,1fr) minmax(120px,.85fr) auto;align-items:center;gap:13px;padding:14px 16px;background:#fff;border:1px solid #e8edf2;border-radius:11px;transition:border-color .16s,box-shadow .16s}
+#app .directory-row:hover{border-color:#d5dee7;box-shadow:0 5px 18px rgba(23,39,64,.045)}
+#app .directory-symbol{width:39px;height:39px;display:grid;place-items:center;border-radius:10px;background:#edf3f7;color:#4d6884;font-size:15px}
+#app .device-symbol{background:#eff4ed;color:#63805b}
+#app .directory-primary,#app .directory-contact,#app .directory-meta{display:grid;gap:4px;min-width:0}
+#app .directory-primary strong{font-size:12px;color:#263b52;overflow-wrap:anywhere}
+#app .directory-primary span,#app .directory-contact small,#app .directory-meta small{font-size:10px;color:#8c98a6;overflow-wrap:anywhere}
+#app .directory-contact a{display:flex;align-items:center;gap:6px;width:max-content;max-width:100%;font-size:10px;font-weight:700;color:#486783;text-decoration:none}
+#app .directory-contact b{font-size:10px;color:#52677e;overflow-wrap:anywhere}
+#app .directory-meta>span{font-size:10px;color:#778698}
+#app .directory-meta .device-state{width:max-content;padding:4px 8px;border-radius:20px;background:#f0f2f5;font-size:9px;font-weight:800}
+#app .directory-meta .state-aktif{background:#eaf5ed;color:#4b8057}
+#app .directory-meta .state-pasif{background:#f0f2f5;color:#75808d}
+#app .directory-meta .state-arizali{background:#fbebed;color:#a84c57}
+#app .directory-meta .state-serviste{background:#edf3fb;color:#5274a0}
+#app .directory-actions{display:flex;align-items:center;gap:6px}
+#app .directory-actions .btn{white-space:nowrap;padding:8px 10px;font-size:10px}
+#app .directory-actions .icon-action{width:34px;height:34px;padding:0;display:grid;place-items:center}
+#app .directory-actions .danger{background:#fffafa;border-color:#f2e4e5}
+#app .directory-empty{min-height:190px;display:grid;align-content:center;justify-items:center;gap:7px;border:1px dashed #dbe2e9;border-radius:12px;background:#fff;color:#98a3b0}
+#app .directory-empty>i{font-size:23px;margin-bottom:4px}
+#app .directory-empty strong{font-size:12px;color:#566a80}
+#app .directory-empty span{font-size:10px}
+#app .directory-footer{display:flex;justify-content:space-between;align-items:center;padding:4px 2px;font-size:10px;color:#8995a4}
+@media(max-width:1050px){#app .directory-row{grid-template-columns:38px minmax(130px,1fr) minmax(130px,1fr) auto}#app .directory-meta{display:none}}
+@media(max-width:720px){#app .directory-toolbar{align-items:stretch;flex-direction:column}#app .directory-search{max-width:none}#app .directory-summary{white-space:normal;flex-wrap:wrap}#app .directory-row{grid-template-columns:38px minmax(0,1fr) auto;gap:9px;padding:12px}#app .directory-primary{grid-column:2;grid-row:1}#app .directory-contact{grid-column:2;grid-row:2}#app .directory-meta{display:grid;grid-column:2;grid-row:3}#app .directory-actions{grid-column:3;grid-row:1/4;flex-direction:column;align-items:stretch}#app .directory-actions .btn:not(.icon-action){font-size:0;width:35px;height:35px;padding:0;display:grid;place-items:center}#app .directory-actions .btn:not(.icon-action) i{font-size:12px}#app .directory-intro{padding:16px}#app .directory-intro h2{font-size:17px}}
