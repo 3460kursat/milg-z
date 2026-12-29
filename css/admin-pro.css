@@ -305,3 +305,32 @@
 #app .quick-firm-form .swal2-input,#app .quick-firm-form .swal2-textarea{width:100%;margin:0;font-size:13px}
 @media(max-width:760px){#app .field-home-top{align-items:flex-start;flex-direction:column;padding:19px}#app .field-home-top h2{font-size:20px}#app .field-home-actions{width:100%}#app .field-home-actions .btn{flex:1}#app .field-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#app .product-choices{grid-template-columns:1fr}}
 @media(max-width:520px){#app .field-search-title{flex-wrap:wrap}#app .field-search-title small{width:100%;margin:0}#app .field-firm-result{gap:7px}#app .field-firm-result .btn{padding:7px 8px}#app .field-search-foot{align-items:flex-start;flex-direction:column}#app .field-section-head{align-items:flex-start}#app .field-recent{padding:14px}#app .field-recent-row{gap:7px}#app .field-recent-row .status-pill{display:none}}
+
+
+/* Servis kayıtları: hızlı taranabilir iş kartları */
+#app .visit-workspace{display:grid;gap:13px}
+#app .visit-toolbar{display:grid;gap:12px;padding:14px;background:#fff;border:1px solid #e7edf2;border-radius:12px}
+#app .visit-search{position:relative}
+#app .visit-search i{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#94a1af;font-size:12px}
+#app .visit-search input{padding:11px 13px 11px 36px;background:#f9fbfc;border-color:#edf0f4;font-size:11px}
+#app .visit-filters{display:flex;gap:6px;flex-wrap:wrap}
+#app .visit-filters button{padding:7px 11px;border:1px solid #e7edf2;border-radius:7px;background:#fff;color:#758597;font-size:10px;font-weight:700}
+#app .visit-filters button.active{border-color:#dce8b7;background:#f3f8e7;color:#4e6531}
+#app .visit-list-head{display:flex;align-items:center;justify-content:space-between;padding:1px 2px;color:#334a61;font-size:11px}
+#app .visit-list-head span{color:#8c99a7;font-size:10px}
+#app .visit-cards{display:grid;gap:9px}
+#app .visit-card{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 17px;border:1px solid #e7edf2;border-radius:11px;background:#fff}
+#app .visit-card-main{display:grid;gap:7px;min-width:0;flex:1}
+#app .visit-card-top{display:flex;align-items:center;gap:9px}
+#app .visit-card-date{color:#8b98a6;font-size:10px}
+#app .visit-card-date i{margin-right:5px}
+#app .visit-card h3{margin:0;color:#293f56;font:800 13px Manrope,sans-serif}
+#app .visit-device{margin:0;color:#77899b;font-size:10px}
+#app .visit-device i{margin-right:5px}
+#app .visit-card-meta{display:flex;gap:13px;flex-wrap:wrap;color:#8c99a7;font-size:9px}
+#app .visit-card-meta i{margin-right:4px;color:#a0adba}
+#app .visit-products{padding-top:7px;border-top:1px solid #f0f3f6;color:#728398;font-size:9px}
+#app .visit-products b{color:#50677e}
+#app .visit-card-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+#app .visit-card-actions .btn{padding:8px 10px;font-size:10px;white-space:nowrap}
+@media(max-width:650px){#app .visit-card{align-items:flex-start;flex-direction:column;padding:13px;gap:10px}#app .visit-card-actions{width:100%}#app .visit-card-actions .btn:first-child{flex:1}#app .visit-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px}#app .visit-filters button{white-space:nowrap}}
