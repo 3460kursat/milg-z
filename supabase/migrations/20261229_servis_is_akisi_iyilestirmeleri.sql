@@ -88,6 +88,9 @@ begin
   for item in select value from jsonb_array_elements(coalesce(p_contacts,'[]'::jsonb))
   loop
     contact_id:=nullif(item->>'id','')::bigint;
+    if coalesce((item->>'is_active')::boolean,true) and nullif(trim(coalesce(item->>'ad_soyad','')),'') is null then
+      raise exception 'Aktif firma yetkilisi icin ad soyad zorunludur.';
+    end if;
     if contact_id is null then
       if nullif(trim(coalesce(item->>'ad_soyad','')),'') is not null then
         insert into public.firma_yetkilileri(firma_id,ad_soyad,gorev,telefon,email,is_active)
