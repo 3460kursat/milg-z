@@ -109,7 +109,7 @@ if(page==="ziyaretler"){
  $("content").innerHTML='<section class="visit-workspace"><div class="visit-toolbar"><div class="visit-search"><i class="fa-solid fa-magnifying-glass"></i><input id="search" placeholder="Firma, cihaz, teknisyen veya ürün ara…" value="'+esc(query)+'"></div><div class="visit-filters">'+filters.map(x=>'<button type="button" data-vfilter="'+x[0]+'" class="'+(visitFilter===x[0]?"active":"")+'">'+x[1]+'</button>').join("")+'</div></div><div class="visit-list-head"><b>Servis kayıtları</b><span>'+found.length+' kayıt</span></div><div class="visit-cards">'+(cards||'<div class="field-empty">Bu filtrede servis kaydı bulunamadı.</div>')+'</div></section>';
  $("search").oninput=e=>{query=e.target.value;table();const x=$("search");x.focus();x.setSelectionRange(x.value.length,x.value.length)};
  $("content").querySelectorAll("[data-vfilter]").forEach(b=>b.onclick=()=>{visitFilter=b.dataset.vfilter;table()});
- $("content").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{editing=rows.find(r=>String(r.id)===b.dataset.edit);form(!!(editing.imza||!writable()))});
+ $("content").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{editing=rows.find(r=>String(r.id)===b.dataset.edit);form(!!(editing.imza||(!writable()&&page!=="ziyaretler")))});
  $("content").querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>removeVisit(b.dataset.delete));
  return;
 }
