@@ -469,3 +469,9 @@
 .visit-device-report-fields textarea{width:100%;min-height:70px;padding:9px;border:1px solid #dfe6ed;border-radius:8px;resize:vertical;font:inherit;font-size:11px}
 .visit-device-empty{padding:16px;border:1px dashed #d4dee7;border-radius:9px;color:#8996a4;background:#fbfcfd;text-align:center;font-size:11px}
 @media(max-width:620px){.firm-contact-editor-fields,.contact-manual,.visit-check-grid,.visit-device-report-fields{grid-template-columns:1fr}.firm-contact-editor-row{align-items:stretch}.visit-device-report>header{align-items:stretch;flex-direction:column}.visit-device-report>header>label{min-width:0}}
+
+
+/* Firma sihirbazindaki yeni yetkili adimi */
+@media(min-width:681px){.firm-wizard:not(.device-wizard) .firm-wizard-progress{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:680px){.firm-wizard:not(.device-wizard) .firm-wizard-progress{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.device-history-finding{display:block;margin-top:5px;color:#9a6b2d;font-size:10px}
