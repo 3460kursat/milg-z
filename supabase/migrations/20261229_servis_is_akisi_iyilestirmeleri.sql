@@ -71,10 +71,7 @@ with check (
 drop policy if exists admin_roles_directory_read on public.admin_roles;
 create policy admin_roles_directory_read on public.admin_roles
 for select to authenticated
-using (
-  exists(select 1 from public.admins a where a.user_id=auth.uid())
-  or public.has_role(array['servis_yoneticisi','teknisyen','goruntuleyici'])
-);
+using (auth.uid() is not null);
 
 -- Firma kartindaki yetkili listesini kayitli tutar; kaldirilan kisileri silmek yerine pasife alir.
 create or replace function public.sync_firma_yetkilileri(p_firma_id bigint,p_contacts jsonb)
