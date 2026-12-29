@@ -57,7 +57,7 @@ teklifler:[["ad","Ad soyad","text",1],["telefon","Telefon","tel",1],["semt","Sem
 products:[["id","Ürün kodu","text",1],["brand","Marka","text",1],["category","Kategori","text",1],["name","Ürün adı","text",1],["model","Model"],["spec","Teknik özellikler","textarea"],["image","Görsel adresi"],["price","Fiyat","number"],["aktif","Sitede göster","bool"]],
 admin_roles:[["user_id","Auth kullanıcı UUID","text",1],["role","Rol","select",1,"yonetici|servis_yoneticisi|teknisyen|goruntuleyici"]]};
 const roleNames={yonetici:"Yönetici",servis_yoneticisi:"Servis yöneticisi",teknisyen:"Teknisyen",goruntuleyici:"Görüntüleyici"};
-let user,role="goruntuleyici",page="dashboard",rows=[],firms=[],devices=[],products=[],editing=null,pn=0,query="",busy=false;
+let user,role="goruntuleyici",page="dashboard",rows=[],firms=[],devices=[],products=[],editing=null,pn=0,query="",visitFilter="all",busy=false;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toast=s=>{if(window.Swal){Swal.fire({toast:true,position:"bottom-end",icon:"info",title:s,showConfirmButton:false,timer:3200,timerProgressBar:true});return}$("toast").textContent=s;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),4000)};
 const writable=()=>["yonetici","servis_yoneticisi"].includes(role);
@@ -91,6 +91,26 @@ $("content").innerHTML=`<section class="directory-page"><div class="directory-in
  $("content").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{editing=rows.find(r=>String(r.id)===b.dataset.edit);form(false)});
  $("content").querySelectorAll("[data-delete-firm]").forEach(b=>b.onclick=()=>removeFirm(b.dataset.deleteFirm));
  $("content").querySelectorAll("[data-delete-device]").forEach(b=>b.onclick=()=>removeDevice(b.dataset.deleteDevice));
+ return;
+}
+if(page==="ziyaretler"){
+ const statusNames={taslak:"Taslak",planlandi:"Planlandı",devam_ediyor:"Devam ediyor",tamamlandi:"Tamamlandı",iptal:"İptal"};
+ const found=rows.filter(r=>(visitFilter==="all"||r.durum===visitFilter)&&JSON.stringify(r).toLocaleLowerCase("tr").includes(query.toLocaleLowerCase("tr")));
+ const cards=found.map(r=>{
+  const firm=firms.find(x=>String(x.id)===String(r.firma_id));
+  const device=devices.find(x=>String(x.id)===String(r.cihaz_id));
+  const deviceName=device?[device.tur,device.model,device.seri_no].filter(Boolean).join(" · "):"Cihaz belirtilmemiş";
+  const items=Array.isArray(r.secili_urunler)?r.secili_urunler:[];
+  const productText=items.slice(0,3).map(x=>x.name||x.id).join(" · ");
+  const signed=!!(r.imza&&r.teknisyen_imza);
+  return '<article class="visit-card"><div class="visit-card-main"><div class="visit-card-top"><span class="visit-card-date"><i class="fa-regular fa-calendar"></i> '+esc(r.tarih||"Tarih yok")+'</span><span class="status-pill status-'+esc(r.durum)+'">'+esc(statusNames[r.durum]||r.durum||"Durum yok")+'</span></div><h3>'+esc(firm?.unvan||("Firma #"+r.firma_id))+'</h3><p class="visit-device"><i class="fa-solid fa-microchip"></i> '+esc(deviceName)+'</p><div class="visit-card-meta"><span><i class="fa-solid fa-user-gear"></i> '+esc(r.teknisyen||"Teknisyen belirtilmemiş")+'</span><span><i class="fa-solid fa-box"></i> '+items.length+' ürün</span><span><i class="fa-solid fa-file-signature"></i> '+(signed?"İmzalar tamam":"İmza bekliyor")+'</span></div>'+(items.length?'<div class="visit-products"><b>Kontrol edilecek:</b> '+esc(productText)+(items.length>3?' · +'+(items.length-3)+' ürün':"")+'</div>':"")+'</div><div class="visit-card-actions"><button class="btn" data-edit="'+esc(r.id)+'"><i class="fa-regular fa-folder-open"></i> '+(signed?"Görüntüle":"Aç / düzenle")+'</button>'+(role==="yonetici"||(role==="servis_yoneticisi"&&!r.imza)?'<button class="btn danger" data-delete="'+esc(r.id)+'" title="Servis kaydını sil"><i class="fa-regular fa-trash-can"></i></button>':"")+'</div></article>';
+ }).join("");
+ const filters=[["all","Tümü"],["taslak","Taslak"],["planlandi","Planlandı"],["devam_ediyor","Devam ediyor"],["tamamlandi","Tamamlandı"],["iptal","İptal"]];
+ $("content").innerHTML='<section class="visit-workspace"><div class="visit-toolbar"><div class="visit-search"><i class="fa-solid fa-magnifying-glass"></i><input id="search" placeholder="Firma, cihaz, teknisyen veya ürün ara…" value="'+esc(query)+'"></div><div class="visit-filters">'+filters.map(x=>'<button type="button" data-vfilter="'+x[0]+'" class="'+(visitFilter===x[0]?"active":"")+'">'+x[1]+'</button>').join("")+'</div></div><div class="visit-list-head"><b>Servis kayıtları</b><span>'+found.length+' kayıt</span></div><div class="visit-cards">'+(cards||'<div class="field-empty">Bu filtrede servis kaydı bulunamadı.</div>')+'</div></section>';
+ $("search").oninput=e=>{query=e.target.value;table();const x=$("search");x.focus();x.setSelectionRange(x.value.length,x.value.length)};
+ $("content").querySelectorAll("[data-vfilter]").forEach(b=>b.onclick=()=>{visitFilter=b.dataset.vfilter;table()});
+ $("content").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{editing=rows.find(r=>String(r.id)===b.dataset.edit);form(!!(editing.imza||!writable()))});
+ $("content").querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>removeVisit(b.dataset.delete));
  return;
 }
 let cols={ziyaretler:["tarih","firma_id","cihaz_id","teknisyen","durum","imza"],teklifler:["ad","telefon","semt","durum","created_at"],products:["name","brand","category","price","aktif"],admin_roles:["user_id","role"]}[page],names={tarih:"Tarih",firma_id:"Firma",cihaz_id:"Cihaz",teknisyen:"Teknisyen",durum:"Durum",imza:"İmza",ad:"Müşteri",telefon:"Telefon",semt:"Semt",created_at:"Tarih",name:"Ürün",brand:"Marka",category:"Kategori",price:"Fiyat",aktif:"Yayın",user_id:"Kullanıcı",role:"Rol"};
