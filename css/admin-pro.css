@@ -69,3 +69,17 @@ body{background:var(--admin-bg);color:#17243a;font:14px/1.5 'DM Sans',sans-serif
 @media(max-width:900px){#app .wrap{grid-template-columns:1fr;padding:17px}#app aside{position:static;overflow-x:auto}#app nav{display:flex;min-width:max-content}#app nav button{white-space:nowrap}#app nav button:before{display:none}}
 @media(max-width:560px){#app .top{padding:12px 15px;gap:10px;align-items:flex-start;flex-wrap:wrap}#app .top>div:last-child{display:flex;align-items:center;gap:7px;flex-wrap:wrap}#app .wrap{padding:12px;gap:13px}#app .head{align-items:flex-start;flex-direction:column}#app .head h1{font-size:22px}#app .stats{gap:8px}#app .stat{padding:12px}#app .stat b{font-size:22px}#app .grid,#app .signs{grid-template-columns:1fr}#app .form{padding:14px}#app .formfoot{flex-wrap:wrap}}
 @media print{#app .top,#app aside,#app .head button{display:none!important}#app .wrap{display:block;padding:0}#app .card{box-shadow:none}}
+
+
+/* Shared MILGOZ brand mark — identical SVG lockup to the customer website */
+.brand-lockup{display:flex;align-items:center;gap:11px;color:#fff;min-width:0}
+.brand-lockup .brand-mark{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px}
+.brand-lockup .brand-mark svg{display:block;width:100%;height:100%}
+.brand-lockup .brand-copy{display:flex;flex-direction:column;gap:3px;line-height:1}
+.brand-lockup .brand-copy strong{font:800 22px/1 Manrope,sans-serif;letter-spacing:-1px}
+.brand-lockup .brand-copy small{font:700 8px/1.2 'DM Sans',sans-serif;letter-spacing:1.05px;color:#d5dfeb}
+#app .top .brand-lockup .brand-mark{width:40px;height:40px;flex-basis:40px}
+.login .brand-lockup{color:#071c2c}
+.login .brand-lockup .brand-copy small{color:#637184}
+.login .brand-lockup .brand-copy strong{font-size:24px}
+@media(max-width:560px){.brand-lockup .brand-mark{width:36px;height:36px;flex-basis:36px}.brand-lockup .brand-copy strong{font-size:20px}.brand-lockup .brand-copy small{font-size:7px;letter-spacing:.8px}}
