@@ -387,3 +387,7 @@
 .firm-wizard-footnote{display:flex;gap:8px;align-items:center;margin:13px 2px 0;color:var(--muted,#718096);font-size:12px}
 .firm-wizard-footnote i{color:#a27f00}
 @media(max-width:680px){.firm-wizard{padding-top:0}.firm-wizard-top{gap:10px}.firm-wizard-top .editor-record-id{display:none}.firm-wizard-progress{gap:5px}.firm-wizard-progress-item{justify-content:center;padding:8px 3px;flex-direction:column;gap:5px;text-align:center}.firm-wizard-progress-item small{font-size:10px}.firm-wizard-progress-item span{width:25px;height:25px;flex-basis:25px}.firm-wizard-card{padding:16px}.firm-wizard-step .grid{grid-template-columns:minmax(0,1fr);gap:12px}.firm-wizard-step .field:has(textarea),.firm-wizard-step .field:has([name=harita_url]){grid-column:auto}.firm-wizard-footer .btn{padding:10px 12px;font-size:13px}}
+
+
+/* Cihaz türüne göre teknik envanter alanları */
+.device-specs{padding:13px;border:1px solid #e5ebf1;border-radius:10px;background:#fbfcfd}.device-specs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.device-specs-grid label{display:grid;gap:6px;color:#53657a;font-size:11px;font-weight:700}.device-specs-grid input{min-width:0;width:100%;padding:10px;border:1px solid #dce5ed;border-radius:8px;background:#fff;font:inherit;font-weight:500}.device-specs-empty{color:#8794a3;font-size:11px}.device-specs-grid input:focus{outline:0;border-color:#91a9bf;box-shadow:0 0 0 3px #718da516}@media(max-width:560px){.device-specs-grid{grid-template-columns:1fr}}
