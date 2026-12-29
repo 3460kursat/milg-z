@@ -356,3 +356,34 @@
 .product-picker-empty{padding:18px;text-align:center;color:#7d8b9b;font-size:12px}
 .product-picker-item[hidden]{display:none}
 @media(max-width:650px){.product-picker-list{grid-template-columns:1fr;max-height:260px}.product-picker-item{padding:10px}}
+
+/* Firma kayıt sihirbazı */
+.firm-wizard{max-width:1040px;margin:0 auto;padding:4px 0 28px}
+.firm-wizard-top{display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.firm-wizard-top>div{flex:1;min-width:220px}
+.firm-wizard-top h2{margin:7px 0 5px;font-size:clamp(22px,3vw,29px);color:var(--text,#172638)}
+.firm-wizard-top p{margin:0;color:var(--muted,#718096);font-size:14px}
+.firm-wizard-progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 16px}
+.firm-wizard-progress-item{position:relative;display:flex;align-items:center;gap:9px;padding:11px 12px;border:1px solid var(--line,#e4e9ef);border-radius:12px;background:var(--surface,#fff);color:var(--muted,#718096);min-width:0}
+.firm-wizard-progress-item span{display:grid;place-items:center;flex:0 0 27px;width:27px;height:27px;border-radius:50%;background:#eef1f5;font-size:12px;font-weight:700}
+.firm-wizard-progress-item small{font-size:12px;font-weight:650;line-height:1.25}
+.firm-wizard-progress-item.active{border-color:#d5a900;background:#fffdf5;color:#27364a}
+.firm-wizard-progress-item.active span,.firm-wizard-progress-item.done span{background:#d5a900;color:#17202c}
+.firm-wizard-progress-item.done{border-color:#e4d28b}
+.firm-wizard-card{padding:clamp(16px,3vw,28px);border:1px solid var(--line,#e4e9ef);border-radius:16px;background:var(--surface,#fff)}
+.firm-wizard-step{display:none}
+.firm-wizard-step.is-active{display:block;animation:firmStepIn .18s ease-out}
+@keyframes firmStepIn{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.firm-step-heading{margin-bottom:20px}
+.firm-step-heading>span{font-size:10px;font-weight:800;letter-spacing:.12em;color:#a27f00}
+.firm-step-heading h3{margin:5px 0;font-size:19px;color:var(--text,#172638)}
+.firm-step-heading p{margin:0;color:var(--muted,#718096);font-size:13px}
+.firm-wizard-step .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 18px}
+.firm-wizard-step .field{min-width:0}
+.firm-wizard-step .field:has(textarea),.firm-wizard-step .field:has([name=harita_url]){grid-column:1/-1}
+.firm-wizard-step input,.firm-wizard-step select,.firm-wizard-step textarea{width:100%;max-width:100%;box-sizing:border-box}
+.firm-wizard-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line,#e4e9ef);margin-top:24px;padding-top:18px}
+.firm-wizard-footer>span{font-size:12px;color:var(--muted,#718096);font-weight:700}
+.firm-wizard-footnote{display:flex;gap:8px;align-items:center;margin:13px 2px 0;color:var(--muted,#718096);font-size:12px}
+.firm-wizard-footnote i{color:#a27f00}
+@media(max-width:680px){.firm-wizard{padding-top:0}.firm-wizard-top{gap:10px}.firm-wizard-top .editor-record-id{display:none}.firm-wizard-progress{gap:5px}.firm-wizard-progress-item{justify-content:center;padding:8px 3px;flex-direction:column;gap:5px;text-align:center}.firm-wizard-progress-item small{font-size:10px}.firm-wizard-progress-item span{width:25px;height:25px;flex-basis:25px}.firm-wizard-card{padding:16px}.firm-wizard-step .grid{grid-template-columns:minmax(0,1fr);gap:12px}.firm-wizard-step .field:has(textarea),.firm-wizard-step .field:has([name=harita_url]){grid-column:auto}.firm-wizard-footer .btn{padding:10px 12px;font-size:13px}}
